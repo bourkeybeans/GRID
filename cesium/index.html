@@ -4,52 +4,120 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>CityTwin – East Midlands Grid</title>
-
     <script src="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Cesium.js"></script>
     <link href="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div id="cesiumContainer"></div>
+<!-- ═══ TOP BAR ═══════════════════════════════════════════════════ -->
+<div class="topbar">
+    <div class="logo">CityTwin <span>East Midlands</span></div>
+    <button class="topbar-btn" id="btn-refresh">&#x21bb; Refresh Data</button>
+    <div class="topbar-badge ok" id="grid-status">GRID: NORMAL</div>
+    <div class="last-updated">Last updated <b id="last-updated">--:--</b></div>
+</div>
 
-<!-- Top-left control panel -->
-<div class="panel">
-    <h1>East Midlands Grid</h1>
-    <p class="sub">National Grid – Live Primary Transformer Usage</p>
-
-    <div class="search-box">
-        <input type="text" id="search" placeholder="Search substations …" />
+<!-- ═══ LEFT PANEL ════════════════════════════════════════════════ -->
+<div class="side-panel left">
+    <div class="panel-header">
+        <span><span class="icon">&#x26a1;</span> Grid Monitor</span>
     </div>
+    <div class="panel-body">
+        <input type="text" class="search-input" id="search" placeholder="Search substations …" />
 
-    <div class="time-display">
-        <span class="time-label">Time</span>
-        <span class="time-value" id="current-time">00:00</span>
-    </div>
+        <div class="section">
+            <div class="section-title">Simulation Time</div>
+            <div class="time-block">
+                <span class="time-big" id="current-time">00:00</span>
+                <span class="time-label" id="current-date">--</span>
+            </div>
+            <div class="speed-row">
+                <span class="speed-lbl">Speed</span>
+                <button class="speed-btn" id="speed-1x">1×</button>
+                <button class="speed-btn" id="speed-5x">5×</button>
+                <button class="speed-btn active" id="speed-30x">30×</button>
+                <button class="speed-btn" id="speed-60x">60×</button>
+            </div>
+        </div>
 
-    <div class="stats">
-        <div class="stat"><div class="val" id="st-count">–</div><div class="lbl">Substations</div></div>
-        <div class="stat"><div class="val" id="st-avg">–</div><div class="lbl">Avg Usage</div></div>
-        <div class="stat"><div class="val" id="st-peak">–</div><div class="lbl">Current Peak</div></div>
-    </div>
+        <div class="section">
+            <div class="section-title">Grid Statistics</div>
+            <div class="stats-row">
+                <div class="stat-card"><div class="sv" id="st-count">–</div><div class="sl">Substations</div></div>
+                <div class="stat-card"><div class="sv" id="st-avg">–</div><div class="sl">Avg Load</div></div>
+                <div class="stat-card"><div class="sv" id="st-peak">–</div><div class="sl">Peak MVA</div></div>
+            </div>
+            <div class="legend-row">
+                <span>Low</span><div class="lbar"></div><span>High</span>
+            </div>
+        </div>
 
-    <div class="legend">
-        <span>Low</span>
-        <div class="bar"></div>
-        <span>High</span>
-    </div>
-
-    <div class="speed-controls">
-        <span class="speed-label">Speed</span>
-        <button id="speed-1x" class="speed-btn">1x</button>
-        <button id="speed-5x" class="speed-btn">5x</button>
-        <button id="speed-30x" class="speed-btn active">30x</button>
-        <button id="speed-60x" class="speed-btn">60x</button>
+        <div class="section">
+            <div class="section-title">Data Centre Feed</div>
+            <table class="feed-table">
+                <thead><tr><th>Name</th><th>MW</th><th>Load</th><th>Status</th></tr></thead>
+                <tbody id="dc-feed"><tr><td colspan="4" style="color:var(--text-dim)">No data centres placed</td></tr></tbody>
+            </table>
+        </div>
     </div>
 </div>
 
-<!-- Bottom-right info panel (shown on click) -->
+<!-- ═══ RIGHT PANEL ═══════════════════════════════════════════════ -->
+<div class="side-panel right">
+    <div class="panel-header">
+        <span>Data Centre Config</span>
+        <span style="color:var(--text-dim);font-size:11px">&#x2699;</span>
+    </div>
+    <div class="panel-body">
+        <div class="section">
+            <div class="section-title">Placement Settings</div>
+
+            <div class="field-group">
+                <label class="field-label">Facility Name</label>
+                <input type="text" class="field-input" id="dc-name" value="DC-001" />
+            </div>
+
+            <div class="field-group">
+                <label class="field-label">Capacity (MW)</label>
+                <select class="field-select" id="dc-capacity">
+                    <option value="5">5 MW – Edge / Micro</option>
+                    <option value="15">15 MW – Small</option>
+                    <option value="50" selected>50 MW – Medium</option>
+                    <option value="100">100 MW – Large</option>
+                    <option value="250">250 MW – Hyperscale</option>
+                    <option value="500">500 MW – Mega Campus</option>
+                </select>
+            </div>
+
+            <div class="field-row">
+                <div class="field-group">
+                    <label class="field-label">PUE</label>
+                    <input type="text" class="field-input" id="dc-pue" value="1.3" />
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Cooling</label>
+                    <select class="field-select" id="dc-cooling">
+                        <option value="air">Air-cooled</option>
+                        <option value="evap" selected>Evaporative</option>
+                        <option value="liquid">Liquid</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-primary" id="btn-place">&#x2316; Place Data Centre</button>
+            <div class="hint-text" id="place-hint">Click the map to place a data centre at that location.</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Placed Data Centres (<span id="dc-count">0</span>)</div>
+            <div id="dc-summary" style="font-size:11px;color:var(--text-dim);">Total demand: 0 MW</div>
+            <button class="btn-danger" id="btn-clear-dc">Clear All Data Centres</button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ INFO PANEL (click on substation) ══════════════════════════ -->
 <div class="info-panel" id="info">
     <h2 id="info-name"></h2>
     <div class="info-row"><span class="k">Current MVA</span><span class="v" id="info-mva"></span></div>
@@ -59,11 +127,9 @@
     <div class="usage-bar"><div class="usage-fill" id="info-bar"></div></div>
 </div>
 
-<!-- HUD status -->
-<div id="simHud" class="hud">Loading transformer data …</div>
+<div id="cesiumContainer"></div>
 
 <script src="token.local.js"></script>
 <script type="module" src="main.js"></script>
-
 </body>
 </html>
