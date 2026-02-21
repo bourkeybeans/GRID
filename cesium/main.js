@@ -3,11 +3,11 @@ const urlToken = urlParams.get("ionToken");
 const storedToken = localStorage.getItem("cesiumIonToken");
 const fileToken = window.CESIUM_ION_TOKEN;
 const ionToken = urlToken || storedToken || fileToken;
+const API_BASE = urlParams.get("apiBase") || window.location.origin;
 const statusEl = document.getElementById("simHud");
-const BACKEND_INTENSITY_ENDPOINT = "/api/london-intensity";
-const API_REFRESH_INTERVAL_MS = 30 * 60 * 1000;
-const SIM_INTERVAL_MS = 1000;
-const SIM_STEP_MINUTES = 5;
+
+const cellEntities = new Map();
+const dataCentres = [];
 
 if (urlToken) {
     localStorage.setItem("cesiumIonToken", urlToken);
@@ -46,251 +46,143 @@ async function loadBuildings() {
     }
 }
 
-loadBuildings();
-
-const gridCells = [];
-const GRID_SIZE = 0.01;
-const cityCenter = { lon: -0.1276, lat: 51.5072 };
-let simTime = new Date();
-let londonIntensitySeries = [];
-let lastApiUpdate = null;
-let lastApiError = null;
-
-function clamp(value, min, max) {
-    return Math.max(min, Math.min(max, value));
+function colourForStress(s) {
+    if (s < 0.5) return Cesium.Color.GREEN.withAlpha(0.30);
+    if (s < 0.9) return Cesium.Color.YELLOW.withAlpha(0.35);
+    if (s < 1.1) return Cesium.Color.ORANGE.withAlpha(0.40);
+    return Cesium.Color.RED.withAlpha(0.50);
 }
 
-function formatHourMinute(date) {
-    return date.toLocaleTimeString("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        timeZone: "Europe/London",
+async function fetchEnergyGrid() {
+    const res = await fetch(`${API_BASE}/energy-grid`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            west: -0.20,
+            south: 51.47,
+            east: -0.05,
+            north: 51.56,
+            dlat: 0.004,
+            dlon: 0.006,
+            heatwave: 1.0,
+            include_datacentres: true,
+        }),
     });
+
+    if (!res.ok) {
+        throw new Error(`energy-grid failed: ${res.status}`);
+    }
+
+    return await res.json();
 }
 
-function distanceToCenter(lon, lat) {
-    return Math.hypot(lon - cityCenter.lon, lat - cityCenter.lat);
-}
-
-function inferLoadType(lon, lat) {
-    const distance = distanceToCenter(lon, lat);
-    if (distance < 0.009) {
-        return "commercial";
-    }
-    if (lat < 51.5) {
-        return "transport";
-    }
-    return "residential";
-}
-
-function parseLondonSeries(payload) {
-    if (!payload || !Array.isArray(payload.data) || payload.data.length === 0) {
-        return [];
-    }
-
-    const firstEntry = payload.data[0] || {};
-    const periods = Array.isArray(firstEntry.data) ? firstEntry.data : payload.data;
-
-    return periods
-        .map((period) => {
-            const intensity = period.intensity || {};
-            const value = period.value ?? intensity.actual ?? intensity.forecast;
-            return {
-                from: new Date(period.from),
-                to: new Date(period.to),
-                value,
-                index: period.index ?? intensity.index ?? "unknown",
-            };
-        })
-        .filter(
-            (period) =>
-                Number.isFinite(period.value) &&
-                !Number.isNaN(period.from.getTime()) &&
-                !Number.isNaN(period.to.getTime())
-        );
-}
-
-function getPeriodForTime(date) {
-    if (londonIntensitySeries.length === 0) {
-        return null;
-    }
-    for (const period of londonIntensitySeries) {
-        if (date >= period.from && date < period.to) {
-            return period;
-        }
-    }
-    return londonIntensitySeries[londonIntensitySeries.length - 1];
-}
-
-async function fetchLondonIntensity() {
-    const response = await fetch(BACKEND_INTENSITY_ENDPOINT);
-    if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-    }
-
-    const payload = await response.json();
-    const series = Array.isArray(payload.periods)
-        ? parseLondonSeries({ data: payload.periods })
-        : [];
-    if (series.length === 0) {
-        throw new Error(payload.error || "No regional intensity periods returned.");
-    }
-
-    londonIntensitySeries = series;
-    lastApiUpdate = payload.generated_at ? new Date(payload.generated_at) : new Date();
-    lastApiError = null;
-}
-
-function commercialCurve(hour) {
-    const morning = Math.exp(-0.5 * Math.pow((hour - 9) / 2.2, 2));
-    const midday = Math.exp(-0.5 * Math.pow((hour - 13) / 2.8, 2));
-    return 0.45 + 0.35 * morning + 0.45 * midday;
-}
-
-function residentialCurve(hour) {
-    const breakfast = Math.exp(-0.5 * Math.pow((hour - 7.5) / 2, 2));
-    const evening = Math.exp(-0.5 * Math.pow((hour - 19) / 2.5, 2));
-    return 0.4 + 0.28 * breakfast + 0.62 * evening;
-}
-
-function transportCurve(hour) {
-    const amRush = Math.exp(-0.5 * Math.pow((hour - 8) / 1.7, 2));
-    const pmRush = Math.exp(-0.5 * Math.pow((hour - 17.5) / 2.1, 2));
-    return 0.55 + 0.42 * amRush + 0.4 * pmRush;
-}
-
-function typeCurve(loadType, hour) {
-    if (loadType === "commercial") {
-        return commercialCurve(hour);
-    }
-    if (loadType === "transport") {
-        return transportCurve(hour);
-    }
-    return residentialCurve(hour);
-}
-
-function utilizationColor(utilization) {
-    if (utilization < 0.55) {
-        return Cesium.Color.LIME.withAlpha(0.28);
-    }
-    if (utilization < 0.8) {
-        return Cesium.Color.YELLOW.withAlpha(0.35);
-    }
-    if (utilization < 1) {
-        return Cesium.Color.ORANGE.withAlpha(0.45);
-    }
-    return Cesium.Color.RED.withAlpha(0.55);
-}
-
-function renderStatus(currentPeriod) {
-    if (!statusEl) {
+async function initEnergyGrid() {
+    if (cellEntities.size > 0) {
         return;
     }
 
-    const simClockText = formatHourMinute(simTime);
-    if (!currentPeriod) {
-        const fallback = lastApiError
-            ? `API issue: ${lastApiError}`
-            : "Waiting for National Grid API data...";
-        statusEl.innerHTML =
-            `London Sim Time: ${simClockText}<br>` +
-            `${fallback}`;
-        return;
-    }
-
-    const updatedText = lastApiUpdate
-        ? lastApiUpdate.toLocaleTimeString("en-GB", {
-            hour: "2-digit",
-            minute: "2-digit",
-            timeZone: "Europe/London",
-        })
-        : "n/a";
-
-    statusEl.innerHTML =
-        `London Sim Time: ${simClockText}<br>` +
-        `Grid Carbon Intensity: ${Math.round(currentPeriod.value)} gCO2/kWh (${currentPeriod.index})<br>` +
-        `API Updated: ${updatedText}`;
-}
-
-function runSimulationStep() {
-    simTime = new Date(simTime.getTime() + SIM_STEP_MINUTES * 60 * 1000);
-    const londonParts = new Intl.DateTimeFormat("en-GB", {
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-        timeZone: "Europe/London",
-    }).formatToParts(simTime);
-    const hour = Number(londonParts.find((part) => part.type === "hour")?.value || "0");
-    const minute = Number(londonParts.find((part) => part.type === "minute")?.value || "0");
-    const londonHour = hour + minute / 60;
-
-    const currentPeriod = getPeriodForTime(simTime);
-    const intensity = currentPeriod ? currentPeriod.value : 180;
-    const intensityFactor = 0.8 + clamp((intensity - 90) / 300, 0, 1) * 0.55;
-
-    for (const cell of gridCells) {
-        const shape = typeCurve(cell.loadType, londonHour);
-        const stochastic = 1 + (Math.random() * 2 - 1) * 0.05;
-        const demand = cell.capacity * shape * cell.spatialFactor * intensityFactor * stochastic;
-        const utilization = clamp(demand / cell.capacity, 0, 1.6);
-
-        cell.energyLoad = demand;
-        cell.entity.rectangle.material = utilizationColor(utilization);
-        cell.entity.rectangle.extrudedHeight = 80 + demand * 2.2;
-    }
-
-    renderStatus(currentPeriod);
-}
-
-for (let lon = -0.15; lon < -0.10; lon += GRID_SIZE) {
-    for (let lat = 51.49; lat < 51.52; lat += GRID_SIZE) {
-        const loadType = inferLoadType(lon, lat);
-        const capacityByType = {
-            residential: 120,
-            commercial: 160,
-            transport: 100,
-        };
-        const capacity = capacityByType[loadType];
-        const distance = distanceToCenter(lon, lat);
-        const spatialFactor = 0.85 + (1 - clamp(distance / 0.03, 0, 1)) * 0.3;
-        const cell = viewer.entities.add({
-            position: Cesium.Cartesian3.fromDegrees(lon, lat, 0),
+    const data = await fetchEnergyGrid();
+    for (const c of data.cells) {
+        const ent = viewer.entities.add({
+            name: `EnergyCell ${c.id}`,
             rectangle: {
-                coordinates: Cesium.Rectangle.fromDegrees(
-                    lon,
-                    lat,
-                    lon + GRID_SIZE,
-                    lat + GRID_SIZE
-                ),
-                material: Cesium.Color.GREEN.withAlpha(0.2),
+                coordinates: Cesium.Rectangle.fromDegrees(c.west, c.south, c.east, c.north),
+                material: colourForStress(c.stress),
                 height: 0,
-                extrudedHeight: 120,
             },
         });
 
-        gridCells.push({
-            lon,
-            lat,
-            loadType,
-            spatialFactor,
-            energyLoad: 0,
-            capacity,
-            entity: cell,
-        });
+        cellEntities.set(c.id, ent);
     }
 }
 
-fetchLondonIntensity().catch((error) => {
-    lastApiError = error.message;
-    console.warn("National Grid API fetch failed.", error);
-});
+async function refreshEnergyGrid() {
+    if (cellEntities.size === 0) {
+        return;
+    }
 
-setInterval(() => {
-    fetchLondonIntensity().catch((error) => {
-        lastApiError = error.message;
-        console.warn("National Grid API refresh failed.", error);
+    const data = await fetchEnergyGrid();
+    for (const c of data.cells) {
+        const ent = cellEntities.get(c.id);
+        if (!ent) continue;
+        ent.rectangle.material = colourForStress(c.stress);
+    }
+}
+
+function getGroundPosition(screenPosition) {
+    if (viewer.scene.pickPositionSupported) {
+        const picked = viewer.scene.pickPosition(screenPosition);
+        if (Cesium.defined(picked)) {
+            return picked;
+        }
+    }
+
+    const ray = viewer.camera.getPickRay(screenPosition);
+    if (!ray) {
+        return undefined;
+    }
+
+    const globePick = viewer.scene.globe.pick(ray, viewer.scene);
+    if (Cesium.defined(globePick)) {
+        return globePick;
+    }
+
+    return viewer.camera.pickEllipsoid(screenPosition, viewer.scene.globe.ellipsoid);
+}
+
+function placeDataCentre(lon, lat, height) {
+    dataCentres.push({ lon, lat, height });
+
+    viewer.entities.add({
+        name: "Data Centre",
+        position: Cesium.Cartesian3.fromDegrees(lon, lat, height + 50),
+        box: {
+            dimensions: new Cesium.Cartesian3(50, 50, 100),
+            material: new Cesium.ColorMaterialProperty(Cesium.Color.CYAN.withAlpha(0.8)),
+            outline: true,
+            outlineColor: Cesium.Color.WHITE,
+        },
     });
-}, API_REFRESH_INTERVAL_MS);
+}
 
-setInterval(runSimulationStep, SIM_INTERVAL_MS);
-runSimulationStep();
+const handler = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
+handler.setInputAction((click) => {
+    const pickedPosition = getGroundPosition(click.position);
+    if (!Cesium.defined(pickedPosition)) {
+        return;
+    }
+
+    const cartographic = Cesium.Cartographic.fromCartesian(pickedPosition);
+    const lon = Cesium.Math.toDegrees(cartographic.longitude);
+    const lat = Cesium.Math.toDegrees(cartographic.latitude);
+    const height = Math.max(0, cartographic.height);
+
+    placeDataCentre(lon, lat, height);
+}, Cesium.ScreenSpaceEventType.LEFT_CLICK);
+
+async function startGridLoop() {
+    try {
+        await initEnergyGrid();
+        if (statusEl) {
+            statusEl.textContent = "Energy grid connected.";
+        }
+    } catch (err) {
+        console.warn("initEnergyGrid failed:", err);
+        if (statusEl) {
+            statusEl.textContent = "Energy grid unavailable. London view still active.";
+        }
+    }
+
+    setInterval(() => {
+        refreshEnergyGrid().catch((err) => {
+            console.warn("refreshEnergyGrid failed:", err);
+        });
+    }, 2000);
+}
+
+async function boot() {
+    loadBuildings().catch((err) => console.warn("loadBuildings failed:", err));
+    startGridLoop().catch((err) => console.warn("startGridLoop failed:", err));
+}
+
+boot();
