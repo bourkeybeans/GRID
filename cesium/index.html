@@ -55,7 +55,7 @@
         <div class="section">
             <div class="section-title">Data Centre Feed</div>
             <table class="feed-table">
-                <thead><tr><th>Name</th><th>MW</th><th>Worst</th><th>Status</th></tr></thead>
+                <thead><tr><th>Name</th><th>MW</th><th>Load</th><th>Status</th></tr></thead>
                 <tbody id="dc-feed"><tr><td colspan="4" style="color:var(--text-dim)">No data centres placed</td></tr></tbody>
             </table>
         </div>
@@ -113,6 +113,15 @@
             <div id="dc-summary" style="font-size:11px;color:var(--text-dim);">Total demand: 0 MW</div>
             <button class="btn-danger" id="btn-clear-dc">Clear All Data Centres</button>
         </div>
+
+        <div class="section">
+            <div class="section-title">Efficiency Report</div>
+            <div style="font-size:10px;color:var(--text-dim);margin-bottom:8px;">
+                7-day backtest · 5 IEA metrics · AI analysis
+            </div>
+            <button class="btn-report" id="btn-report">&#x1F4CA; Generate Viability Report</button>
+            <div class="hint-text" id="report-hint">Place data centres, then generate a PDF report.</div>
+        </div>
     </div>
 </div>
 
@@ -123,7 +132,6 @@
     <div class="info-row"><span class="k">Peak MVA (day)</span><span class="v" id="info-peak"></span></div>
     <div class="info-row"><span class="k">Usage</span><span class="v" id="info-usage"></span></div>
     <div class="info-row"><span class="k">Time</span><span class="v" id="info-date"></span></div>
-    <div class="dc-impact" id="info-dc-impact" style="display:none"></div>
     <div class="usage-bar"><div class="usage-fill" id="info-bar"></div></div>
 </div>
 

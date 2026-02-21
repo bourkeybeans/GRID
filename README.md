@@ -10,7 +10,9 @@ A 3D geospatial digital twin of the National Grid East Midlands electricity netw
 
 **Data centre placement** — Click to place data centres of varying capacity (5 MW edge to 500 MW mega campus) anywhere on the map. Each facility is rendered as a 3D box sized proportionally to its capacity. The feed table tracks all placed centres and their aggregate demand.
 
-**Grid status** — A live badge in the top bar shows NORMAL / WARNING / CRITICAL based on the highest substation load across the network at the current simulation time.
+**Grid impact simulation** — Placed data centres distribute their PUE-adjusted load to nearby substations using inverse-distance weighting (25 km radius). The heatmap updates in real time to show increased stress. Each data centre's viability (VIABLE / TIGHT / STRESSED / OVERLOADED) is assessed per timestep.
+
+**Viability report generation** — After placing data centres, generate a PDF report that runs a 7-day backtest against real grid data, computes 5 IEA energy-efficiency metrics, sends results to Google Gemini for AI analysis, and produces a professional PDF with metrics dashboard, trend tables, and actionable recommendations.
 
 ## Architecture
 
@@ -18,20 +20,24 @@ A 3D geospatial digital twin of the National Grid East Midlands electricity netw
 HackLDN/
 ├── cesium/
 │   ├── index.html              UI shell — top bar, side panels, Cesium container
-│   ├── main.js                 All logic — data loading, heatmap, timeline, DC placement
+│   ├── main.js                 All logic — heatmap, timeline, DC placement, report trigger
 │   ├── style.css               Dark sci-fi theme (Detour-inspired)
 │   ├── token.local.js          Cesium Ion token (gitignored)
 │   ├── grid_timeseries.json    Full-day time series (generated)
+│   ├── grid_7day.json          7-day time series for backtest reports (generated)
 │   └── grid_usage.geojson      Snapshot GeoJSON (generated)
 ├── .gitignore
 └── README.md
 
 ../                             (parent CityTwin directory)
 ├── fetch_grid_data.py          Data pipeline — fetches from National Grid API
+├── app.py                      Flask server — serves UI + report API endpoint
+├── report_engine.py            Scoring engine — 5 IEA metrics + Gemini + PDF
 ├── grid_timeseries.json        Copy of time series output
+├── grid_7day.json              Copy of 7-day output
 ├── grid_usage.geojson          Copy of snapshot output
-├── requirements.txt            Python dependencies (requests)
-└── .env                        API key for connecteddata.nationalgrid.co.uk
+├── requirements.txt            Python dependencies
+└── .env                        API keys (National Grid + Google Gemini)
 ```
 
 ## Data sources
@@ -51,16 +57,25 @@ The pipeline joins these two datasets by fuzzy-matching substation names, then o
 - A National Grid Connected Data API key (set in `.env`)
 - A Cesium Ion access token (for 3D terrain and buildings — optional but recommended)
 
-### 1. Generate the data
+### 1. Install dependencies and generate data
 
 ```bash
 cd CityTwin
-echo "NATIONAL_GRID_API_KEY=your_key_here" > .env
-pip install requests
+pip install -r requirements.txt
+```
+
+Add your API keys to `.env`:
+```
+NATIONAL_GRID_API_KEY=your_key_here
+GOOGLE_GEMINI=your_gemini_api_key
+```
+
+Fetch grid data (takes ~60s, pulls 7 days of 5-min interval data):
+```bash
 python fetch_grid_data.py
 ```
 
-This fetches live data from the API and writes `grid_timeseries.json` and `grid_usage.geojson` into both the root directory and `HackLDN/cesium/`.
+This writes `grid_timeseries.json`, `grid_7day.json`, and `grid_usage.geojson` into both the root directory and `HackLDN/cesium/`.
 
 ### 2. Set Cesium token
 
@@ -75,11 +90,10 @@ Or pass it via URL: `http://localhost:8765/?ionToken=YOUR_TOKEN`
 ### 3. Run
 
 ```bash
-cd HackLDN/cesium
-python3 -m http.server 8765
+python app.py
 ```
 
-Open [http://localhost:8765](http://localhost:8765).
+Open [http://localhost:8765](http://localhost:8765). The Flask server serves the Cesium frontend and provides the `/api/generate-report` endpoint for PDF report generation.
 
 ## UI guide
 
@@ -87,7 +101,6 @@ Open [http://localhost:8765](http://localhost:8765).
 
 - **CityTwin** logo and region label
 - **Refresh Data** — reloads the page
-- **Grid status badge** — green NORMAL, amber WARNING (>80% peak), red CRITICAL (>95% peak)
 - **Last updated** timestamp
 
 ### Left panel — Grid Monitor
@@ -108,6 +121,20 @@ Open [http://localhost:8765](http://localhost:8765).
 - **Summary** — total demand and PUE-adjusted demand across all placed centres
 - **Clear All** — removes all placed data centres
 
+### Right panel — Efficiency Report
+
+- **Generate Viability Report** — runs a 7-day backtest simulation with all placed DCs, computes 5 IEA metrics, calls Google Gemini for AI analysis, and downloads a PDF report
+
+### IEA Metrics computed
+
+| # | Metric | IEA Section | Description |
+|---|--------|-------------|-------------|
+| 1 | PUE (Power Usage Effectiveness) | 4.2.1 | Weighted average PUE across placed DCs |
+| 2 | Grid Utilization | 4.3.6 | Average load factor across affected substations |
+| 3 | Idle Coefficient | 4.2.6 | Fraction of infrastructure below 20% load |
+| 4 | Energy Intensity | 4.4.2 | DC energy draw vs grid throughput |
+| 5 | Capacity Headroom | 5.2.2.2 | Minimum remaining grid capacity over 7 days |
+
 ### Map interactions
 
 - **Click a heatmap zone** — shows substation detail panel (current MVA, peak, usage %, time)
@@ -127,6 +154,9 @@ Open [http://localhost:8765](http://localhost:8765).
 ## Tech stack
 
 - **CesiumJS 1.114** — 3D globe, terrain, OSM buildings, entity rendering
+- **Flask** — backend server, report API endpoint
+- **Google Gemini API** — AI-powered viability analysis
+- **fpdf2** — PDF report generation
 - **Python 3 + requests** — data pipeline
 - **CKAN Datastore API** — data access (National Grid Connected Data platform)
 - **Vanilla JS** — no framework, ES modules
