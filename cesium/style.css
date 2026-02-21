@@ -38,7 +38,7 @@ html, body, #cesiumContainer {
 }
 
 .search-box {
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .search-box input {
@@ -56,10 +56,40 @@ html, body, #cesiumContainer {
 .search-box input::placeholder { color: #556; }
 .search-box input:focus { border-color: rgba(100,180,255,0.45); }
 
+/* ── Time display ───────────────────────────────────────────────── */
+
+.time-display {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+}
+
+.time-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: #7a8a9e;
+}
+
+.time-value {
+    font-size: 32px;
+    font-weight: 800;
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -1px;
+}
+
+/* ── Stats ───────────────────────────────────────────────────────── */
+
 .stats {
     display: flex;
     gap: 10px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .stat {
@@ -71,9 +101,10 @@ html, body, #cesiumContainer {
 }
 
 .stat .val {
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 700;
     color: #fff;
+    font-variant-numeric: tabular-nums;
 }
 
 .stat .lbl {
@@ -84,18 +115,20 @@ html, body, #cesiumContainer {
     margin-top: 2px;
 }
 
+/* ── Legend ───────────────────────────────────────────────────────── */
+
 .legend {
     display: flex;
     align-items: center;
     gap: 8px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .legend .bar {
     flex: 1;
     height: 8px;
     border-radius: 4px;
-    background: linear-gradient(to right, #00ff00, #80c000, #ffff00, #ff8000, #ff0000);
+    background: linear-gradient(to right, #006633, #00cc00, #88cc00, #ffcc00, #ff6600, #ff0000);
 }
 
 .legend span {
@@ -104,30 +137,40 @@ html, body, #cesiumContainer {
     white-space: nowrap;
 }
 
-.nav-buttons {
+/* ── Speed controls ──────────────────────────────────────────────── */
+
+.speed-controls {
     display: flex;
-    gap: 8px;
+    align-items: center;
+    gap: 6px;
 }
 
-.nav-btn {
-    flex: 1;
-    padding: 7px 0;
+.speed-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #7a8a9e;
+    margin-right: 4px;
+}
+
+.speed-btn {
+    padding: 5px 10px;
     border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 8px;
+    border-radius: 6px;
     background: rgba(255,255,255,0.04);
     color: #aab;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.2s;
+    transition: all 0.15s;
 }
 
-.nav-btn:hover {
+.speed-btn:hover {
     background: rgba(255,255,255,0.08);
     color: #fff;
 }
 
-.nav-btn.active {
+.speed-btn.active {
     background: rgba(80,160,255,0.15);
     border-color: rgba(80,160,255,0.35);
     color: #8ac4ff;
@@ -137,7 +180,7 @@ html, body, #cesiumContainer {
 
 .info-panel {
     position: absolute;
-    bottom: 60px;
+    bottom: 80px;
     right: 16px;
     z-index: 10;
     background: rgba(10, 14, 20, 0.92);
@@ -183,37 +226,32 @@ html, body, #cesiumContainer {
     transition: width 0.3s;
 }
 
-/* ── HUD & hint ─────────────────────────────────────────────────── */
+/* ── HUD status ──────────────────────────────────────────────────── */
 
 .hud {
     position: absolute;
     top: 16px;
     right: 16px;
     z-index: 10;
-    min-width: 240px;
+    min-width: 200px;
     padding: 10px 14px;
     border-radius: 10px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
+    font-size: 11px;
     line-height: 1.45;
     background: rgba(10, 20, 30, 0.82);
     color: #8ac4ff;
     border: 1px solid rgba(100, 200, 255, 0.2);
 }
 
-.hint {
-    position: absolute;
-    left: 16px;
-    bottom: 16px;
-    z-index: 10;
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    background: rgba(10, 14, 20, 0.75);
-    color: #889;
+/* ── Cesium timeline / animation overrides ───────────────────────── */
+
+.cesium-viewer-animationContainer {
+    bottom: 6px !important;
 }
 
-.hint code {
-    color: #9ce28f;
+.cesium-viewer-timelineContainer {
+    bottom: 0 !important;
+    left: 180px !important;
+    right: 0 !important;
 }
