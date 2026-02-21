@@ -107,10 +107,9 @@ async function loadTimeseries() {
             ellipse: {
                 semiMajorAxis: HEATMAP_RADIUS,
                 semiMinorAxis: HEATMAP_RADIUS,
-                material: new Cesium.CallbackProperty(() => {
-                    const pct = getCurrentUsage(i);
-                    return usageToCesiumColor(pct, 0.55);
-                }, false),
+                material: new Cesium.ColorMaterialProperty(
+                    new Cesium.CallbackProperty(() => getCurrentUsageColor(i, 0.55), false)
+                ),
                 height: 5,
             },
             properties: {
@@ -125,10 +124,9 @@ async function loadTimeseries() {
             ellipse: {
                 semiMajorAxis: GLOW_RADIUS,
                 semiMinorAxis: GLOW_RADIUS,
-                material: new Cesium.CallbackProperty(() => {
-                    const pct = getCurrentUsage(i);
-                    return usageToCesiumColor(pct, 0.18);
-                }, false),
+                material: new Cesium.ColorMaterialProperty(
+                    new Cesium.CallbackProperty(() => getCurrentUsageColor(i, 0.18), false)
+                ),
                 height: 2,
             },
         });
@@ -139,10 +137,9 @@ async function loadTimeseries() {
             ellipse: {
                 semiMajorAxis: GLOW_RADIUS * 1.8,
                 semiMinorAxis: GLOW_RADIUS * 1.8,
-                material: new Cesium.CallbackProperty(() => {
-                    const pct = getCurrentUsage(i);
-                    return usageToCesiumColor(pct, 0.07);
-                }, false),
+                material: new Cesium.ColorMaterialProperty(
+                    new Cesium.CallbackProperty(() => getCurrentUsageColor(i, 0.07), false)
+                ),
                 height: 1,
             },
         });
@@ -165,6 +162,10 @@ function getCurrentUsage(substationIdx) {
     if (!sub || sub.peak_mva <= 0) return 0;
     const val = sub.values[tsIndex] ?? 0;
     return val / sub.peak_mva;
+}
+
+function getCurrentUsageColor(substationIdx, alpha) {
+    return usageToCesiumColor(getCurrentUsage(substationIdx), alpha);
 }
 
 // ── Clock tick → update time index ──────────────────────────────────
