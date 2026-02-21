@@ -2,20 +2,59 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>CityTwin 2036</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CityTwin – East Midlands Grid</title>
 
     <script src="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Cesium.js"></script>
-
     <link href="https://cesium.com/downloads/cesiumjs/releases/1.114/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
 <div id="cesiumContainer"></div>
-<div id="simHud" class="hud"></div>
-<div class="hint">Tip: set token in <code>token.local.js</code> (or use <code>?ionToken=YOUR_TOKEN</code>).</div>
+
+<!-- Top-left control panel -->
+<div class="panel">
+    <h1>East Midlands Grid</h1>
+    <p class="sub">National Grid – Live Primary Transformer Usage</p>
+
+    <div class="search-box">
+        <input type="text" id="search" placeholder="Search substations …" />
+    </div>
+
+    <div class="stats">
+        <div class="stat"><div class="val" id="st-count">–</div><div class="lbl">Substations</div></div>
+        <div class="stat"><div class="val" id="st-avg">–</div><div class="lbl">Avg Usage</div></div>
+        <div class="stat"><div class="val" id="st-peak">–</div><div class="lbl">Peak MVA</div></div>
+    </div>
+
+    <div class="legend">
+        <span>0%</span>
+        <div class="bar"></div>
+        <span>100%</span>
+    </div>
+
+    <div class="nav-buttons">
+        <button id="fly-east-midlands" class="nav-btn active">East Midlands</button>
+        <button id="fly-london" class="nav-btn">London</button>
+    </div>
+</div>
+
+<!-- Bottom-right info panel (shown on click) -->
+<div class="info-panel" id="info">
+    <h2 id="info-name"></h2>
+    <div class="info-row"><span class="k">Current MVA</span><span class="v" id="info-mva"></span></div>
+    <div class="info-row"><span class="k">Peak MVA (day)</span><span class="v" id="info-peak"></span></div>
+    <div class="info-row"><span class="k">Usage</span><span class="v" id="info-usage"></span></div>
+    <div class="info-row"><span class="k">Last reading</span><span class="v" id="info-date"></span></div>
+    <div class="usage-bar"><div class="usage-fill" id="info-bar"></div></div>
+</div>
+
+<!-- HUD status line -->
+<div id="simHud" class="hud">Loading transformer data …</div>
+
+<div class="hint">Tip: set token in <code>token.local.js</code> (or use <code>?ionToken=YOUR_TOKEN</code>). Click a column for details.</div>
 
 <script src="token.local.js"></script>
 <script type="module" src="main.js"></script>

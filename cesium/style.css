@@ -4,37 +4,216 @@ html, body, #cesiumContainer {
     margin: 0;
     padding: 0;
     overflow: hidden;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Top-left control panel ─────────────────────────────────────── */
+
+.panel {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 10;
+    background: rgba(10, 14, 20, 0.88);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 20px 22px;
+    max-width: 320px;
+    color: #e0e0e0;
+}
+
+.panel h1 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 2px;
+    color: #fff;
+    letter-spacing: -0.3px;
+}
+
+.panel .sub {
+    font-size: 11px;
+    color: #7a8a9e;
+    margin: 0 0 14px;
+}
+
+.search-box {
+    margin-bottom: 14px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input::placeholder { color: #556; }
+.search-box input:focus { border-color: rgba(100,180,255,0.45); }
+
+.stats {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.stat {
+    flex: 1;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    padding: 10px 6px;
+    text-align: center;
+}
+
+.stat .val {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.stat .lbl {
+    font-size: 9px;
+    color: #7a8a9e;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+.legend {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.legend .bar {
+    flex: 1;
+    height: 8px;
+    border-radius: 4px;
+    background: linear-gradient(to right, #00ff00, #80c000, #ffff00, #ff8000, #ff0000);
+}
+
+.legend span {
+    font-size: 10px;
+    color: #7a8a9e;
+    white-space: nowrap;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 7px 0;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    background: rgba(255,255,255,0.04);
+    color: #aab;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nav-btn:hover {
+    background: rgba(255,255,255,0.08);
+    color: #fff;
+}
+
+.nav-btn.active {
+    background: rgba(80,160,255,0.15);
+    border-color: rgba(80,160,255,0.35);
+    color: #8ac4ff;
+}
+
+/* ── Bottom-right info panel ────────────────────────────────────── */
+
+.info-panel {
+    position: absolute;
+    bottom: 60px;
+    right: 16px;
+    z-index: 10;
+    background: rgba(10, 14, 20, 0.92);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 14px;
+    padding: 18px 22px;
+    min-width: 250px;
+    display: none;
+    color: #e0e0e0;
+}
+
+.info-panel h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 12px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 13px;
+}
+
+.info-row:last-of-type { border: none; }
+.info-row .k { color: #7a8a9e; }
+.info-row .v { color: #fff; font-weight: 600; }
+
+.usage-bar {
+    margin-top: 10px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden;
+}
+
+.usage-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s;
+}
+
+/* ── HUD & hint ─────────────────────────────────────────────────── */
+
+.hud {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    min-width: 240px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    background: rgba(10, 20, 30, 0.82);
+    color: #8ac4ff;
+    border: 1px solid rgba(100, 200, 255, 0.2);
 }
 
 .hint {
     position: absolute;
-    left: 12px;
-    bottom: 12px;
+    left: 16px;
+    bottom: 16px;
     z-index: 10;
-    padding: 8px 10px;
+    padding: 8px 12px;
     border-radius: 8px;
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    background: rgba(20, 20, 20, 0.75);
-    color: #fff;
+    font-size: 11px;
+    background: rgba(10, 14, 20, 0.75);
+    color: #889;
 }
 
 .hint code {
     color: #9ce28f;
-}
-
-.hud {
-    position: absolute;
-    top: 12px;
-    left: 12px;
-    z-index: 10;
-    min-width: 280px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 12px;
-    line-height: 1.45;
-    background: rgba(12, 25, 34, 0.8);
-    color: #dff6ff;
-    border: 1px solid rgba(104, 209, 255, 0.35);
 }

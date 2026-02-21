@@ -1,0 +1,6472 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "National Grid East Midlands \u2013 Live Primary Transformer Usage",
+    "description": "Usage percentage = latest MVA / daily-peak MVA. Colour scale: green (low) \u2192 red (high).",
+    "generated_at": "2026-02-21T16:52:51Z",
+    "source": "https://connecteddata.nationalgrid.co.uk/dataset/df4412cb-e521-4bc8-85b0-f3989216c4fd",
+    "total_features": 340
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.876458,
+          52.247889
+        ]
+      },
+      "properties": {
+        "name": "Abington",
+        "latest_mva": 3.59,
+        "peak_mva": 6.67,
+        "usage_pct": 53.9,
+        "colour": "#897500",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Abington 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.208324,
+          53.195356
+        ]
+      },
+      "properties": {
+        "name": "Acreage Lane",
+        "latest_mva": 2.07,
+        "peak_mva": 3.62,
+        "usage_pct": 57.3,
+        "colour": "#926c00",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Acreage Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.188667,
+          53.254706
+        ]
+      },
+      "properties": {
+        "name": "Alford",
+        "latest_mva": 1.63,
+        "peak_mva": 2.77,
+        "usage_pct": 58.7,
+        "colour": "#956900",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Alford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.453065,
+          52.893983
+        ]
+      },
+      "properties": {
+        "name": "Allenton",
+        "latest_mva": 4.7,
+        "peak_mva": 6.94,
+        "usage_pct": 67.8,
+        "colour": "#ac5200",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Allenton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.141784,
+          52.623662
+        ]
+      },
+      "properties": {
+        "name": "Alliance & Leicester",
+        "latest_mva": 1.31,
+        "peak_mva": 2.97,
+        "usage_pct": 44.0,
+        "colour": "#708e00",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Leicester 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.539272,
+          53.242548
+        ]
+      },
+      "properties": {
+        "name": "Anderson Lane",
+        "latest_mva": 4.02,
+        "peak_mva": 6.94,
+        "usage_pct": 57.9,
+        "colour": "#936b00",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Anderson Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.244828,
+          53.088964
+        ]
+      },
+      "properties": {
+        "name": "Annesley 11Kv",
+        "latest_mva": 5.61,
+        "peak_mva": 9.47,
+        "usage_pct": 59.2,
+        "colour": "#976700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Annesley (Kirkby) 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.40036,
+          52.430071
+        ]
+      },
+      "properties": {
+        "name": "Ansty",
+        "latest_mva": 2.67,
+        "peak_mva": 4.05,
+        "usage_pct": 65.9,
+        "colour": "#a85600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Ansty 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.709997,
+          52.638506
+        ]
+      },
+      "properties": {
+        "name": "Apollo",
+        "latest_mva": 4.27,
+        "peak_mva": 7.29,
+        "usage_pct": 58.6,
+        "colour": "#956900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Apollo 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.575377,
+          52.502308
+        ]
+      },
+      "properties": {
+        "name": "Arley",
+        "latest_mva": 2.27,
+        "peak_mva": 4.09,
+        "usage_pct": 55.5,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Arley 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.124128,
+          53.007691
+        ]
+      },
+      "properties": {
+        "name": "Arnold",
+        "latest_mva": 3.72,
+        "peak_mva": 7.03,
+        "usage_pct": 52.9,
+        "colour": "#877700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Arnold 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.711573,
+          53.014045
+        ]
+      },
+      "properties": {
+        "name": "Ashbourne",
+        "latest_mva": 3.6,
+        "peak_mva": 5.88,
+        "usage_pct": 61.3,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Ashbourne 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.480854,
+          52.758401
+        ]
+      },
+      "properties": {
+        "name": "Ashby De La Zouch",
+        "latest_mva": 2.22,
+        "peak_mva": 3.01,
+        "usage_pct": 73.6,
+        "colour": "#bb4300",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Ashby De La Zouch 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.549362,
+          52.58471
+        ]
+      },
+      "properties": {
+        "name": "Atherstone",
+        "latest_mva": 3.78,
+        "peak_mva": 6.15,
+        "usage_pct": 61.4,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Atherstone 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.68925,
+          53.21652
+        ]
+      },
+      "properties": {
+        "name": "Bakewell",
+        "latest_mva": 2.52,
+        "peak_mva": 5.12,
+        "usage_pct": 49.2,
+        "colour": "#7d8100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Bakewell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.945616,
+          52.215477
+        ]
+      },
+      "properties": {
+        "name": "Banbury Lane",
+        "latest_mva": 3.07,
+        "peak_mva": 4.91,
+        "usage_pct": 62.5,
+        "colour": "#9f5f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Banbury Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.564851,
+          52.257926
+        ]
+      },
+      "properties": {
+        "name": "Banbury Road",
+        "latest_mva": 3.25,
+        "peak_mva": 5.29,
+        "usage_pct": 61.3,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Banbury Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.338386,
+          52.582877
+        ]
+      },
+      "properties": {
+        "name": "Barwell",
+        "latest_mva": 2.25,
+        "peak_mva": 4.14,
+        "usage_pct": 54.3,
+        "colour": "#8a7400",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Barwell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.154358,
+          52.669484
+        ]
+      },
+      "properties": {
+        "name": "Beaumont Leys",
+        "latest_mva": 4.99,
+        "peak_mva": 7.06,
+        "usage_pct": 70.6,
+        "colour": "#b44a00",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Beaumont Leys 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.21513,
+          52.930334
+        ]
+      },
+      "properties": {
+        "name": "Beeston",
+        "latest_mva": 4.78,
+        "peak_mva": 6.51,
+        "usage_pct": 73.4,
+        "colour": "#bb4300",
+        "latest_date": "2026-02-16T22:40:00",
+        "substation_raw": "Beeston 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.552637,
+          53.225298
+        ]
+      },
+      "properties": {
+        "name": "Beevor Street",
+        "latest_mva": 3.8,
+        "peak_mva": 5.76,
+        "usage_pct": 66.0,
+        "colour": "#a85600",
+        "latest_date": "2026-02-16T22:40:00",
+        "substation_raw": "Beevor Street 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.476615,
+          53.015661
+        ]
+      },
+      "properties": {
+        "name": "Belper",
+        "latest_mva": 3.42,
+        "peak_mva": 6.88,
+        "usage_pct": 49.7,
+        "colour": "#7e8000",
+        "latest_date": "2026-02-15T05:00:00",
+        "substation_raw": "Belper 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.959911,
+          53.261891
+        ]
+      },
+      "properties": {
+        "name": "Bevercotes",
+        "latest_mva": 0.86,
+        "peak_mva": 1.16,
+        "usage_pct": 74.3,
+        "colour": "#bd4100",
+        "latest_date": "2026-02-14T08:10:00",
+        "substation_raw": "Bevercotes 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.213353,
+          52.961902
+        ]
+      },
+      "properties": {
+        "name": "Bilborough",
+        "latest_mva": 2.3,
+        "peak_mva": 5.48,
+        "usage_pct": 42.0,
+        "colour": "#6b9300",
+        "latest_date": "2026-02-15T05:00:00",
+        "substation_raw": "Bilborough 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.365005,
+          52.894823
+        ]
+      },
+      "properties": {
+        "name": "Billingborough",
+        "latest_mva": 1.76,
+        "peak_mva": 2.3,
+        "usage_pct": 76.3,
+        "colour": "#c23c00",
+        "latest_date": "2026-02-13T11:20:00",
+        "substation_raw": "Billingborough 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.012787,
+          53.151782
+        ]
+      },
+      "properties": {
+        "name": "Bilsthorpe",
+        "latest_mva": 0.83,
+        "peak_mva": 2.23,
+        "usage_pct": 37.1,
+        "colour": "#5ea000",
+        "latest_date": "2026-02-12T14:30:00",
+        "substation_raw": "Bilsthorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.945521,
+          52.94904
+        ]
+      },
+      "properties": {
+        "name": "Bingham",
+        "latest_mva": 2.71,
+        "peak_mva": 4.44,
+        "usage_pct": 60.9,
+        "colour": "#9b6300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Bingham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.624139,
+          52.592139
+        ]
+      },
+      "properties": {
+        "name": "Birch Coppice",
+        "latest_mva": 2.56,
+        "peak_mva": 3.59,
+        "usage_pct": 71.3,
+        "colour": "#b54900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Birch Coppice 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.129466,
+          52.6697
+        ]
+      },
+      "properties": {
+        "name": "Birstall",
+        "latest_mva": 4.34,
+        "peak_mva": 6.07,
+        "usage_pct": 71.5,
+        "colour": "#b64800",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Birstall 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.343985,
+          53.115683
+        ]
+      },
+      "properties": {
+        "name": "Blackwell",
+        "latest_mva": 1.63,
+        "peak_mva": 2.73,
+        "usage_pct": 59.5,
+        "colour": "#976700",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Blackwell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.744248,
+          52.011855
+        ]
+      },
+      "properties": {
+        "name": "Bletchley 11Kv",
+        "latest_mva": 5.27,
+        "peak_mva": 8.48,
+        "usage_pct": 62.1,
+        "colour": "#9e6000",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Bletchley 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.14424,
+          53.088679
+        ]
+      },
+      "properties": {
+        "name": "Blidworth",
+        "latest_mva": 1.77,
+        "peak_mva": 4.35,
+        "usage_pct": 40.8,
+        "colour": "#689600",
+        "latest_date": "2026-02-16T00:00:00",
+        "substation_raw": "Blidworth 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.325432,
+          53.235646
+        ]
+      },
+      "properties": {
+        "name": "Bolsover",
+        "latest_mva": 0.97,
+        "peak_mva": 1.67,
+        "usage_pct": 57.9,
+        "colour": "#936b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Bolsover 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.857901,
+          52.27177
+        ]
+      },
+      "properties": {
+        "name": "Boothville",
+        "latest_mva": 6.06,
+        "peak_mva": 9.4,
+        "usage_pct": 64.5,
+        "colour": "#a45a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Boothville 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.187842,
+          52.924154
+        ]
+      },
+      "properties": {
+        "name": "Boots",
+        "latest_mva": 1.4,
+        "peak_mva": 1.47,
+        "usage_pct": 95.1,
+        "colour": "#f20c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Boots 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.814707,
+          52.930565
+        ]
+      },
+      "properties": {
+        "name": "Bottesford",
+        "latest_mva": 2.0,
+        "peak_mva": 3.74,
+        "usage_pct": 53.5,
+        "colour": "#887600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Bottesford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.384397,
+          52.765816
+        ]
+      },
+      "properties": {
+        "name": "Bourne 11Kv",
+        "latest_mva": 4.54,
+        "peak_mva": 6.54,
+        "usage_pct": 69.4,
+        "colour": "#b14d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Bourne 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.146035,
+          52.049168
+        ]
+      },
+      "properties": {
+        "name": "Brackley 11Kv",
+        "latest_mva": 1.43,
+        "peak_mva": 2.81,
+        "usage_pct": 51.1,
+        "colour": "#827c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Brackley 11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.137751,
+          52.027206
+        ]
+      },
+      "properties": {
+        "name": "Brackley Town",
+        "latest_mva": 4.86,
+        "peak_mva": 7.08,
+        "usage_pct": 68.7,
+        "colour": "#af4f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Brackley Town 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.866555,
+          52.224355
+        ]
+      },
+      "properties": {
+        "name": "Brackmills",
+        "latest_mva": 2.98,
+        "peak_mva": 4.8,
+        "usage_pct": 62.2,
+        "colour": "#9e6000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Brackmills 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.17514,
+          52.26125
+        ]
+      },
+      "properties": {
+        "name": "Braunston Road",
+        "latest_mva": 3.82,
+        "peak_mva": 5.11,
+        "usage_pct": 74.7,
+        "colour": "#be4000",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Braunston Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.16253,
+          52.610236
+        ]
+      },
+      "properties": {
+        "name": "Braunstone",
+        "latest_mva": 3.45,
+        "peak_mva": 7.44,
+        "usage_pct": 46.4,
+        "colour": "#768800",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Braunstone 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.5751,
+          52.7931
+        ]
+      },
+      "properties": {
+        "name": "Bretby",
+        "latest_mva": 2.46,
+        "peak_mva": 4.6,
+        "usage_pct": 53.4,
+        "colour": "#887600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Bretby 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.116088,
+          52.488891
+        ]
+      },
+      "properties": {
+        "name": "Bruntingthorpe",
+        "latest_mva": 2.6,
+        "peak_mva": 5.07,
+        "usage_pct": 51.3,
+        "colour": "#827c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Bruntingthorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.1937,
+          52.781628
+        ]
+      },
+      "properties": {
+        "name": "Brush",
+        "latest_mva": 4.95,
+        "peak_mva": 8.34,
+        "usage_pct": 59.4,
+        "colour": "#976700",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Brush 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.975886,
+          51.99615
+        ]
+      },
+      "properties": {
+        "name": "Buckingham",
+        "latest_mva": 3.69,
+        "peak_mva": 6.29,
+        "usage_pct": 58.6,
+        "colour": "#956900",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Buckingham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.097127,
+          53.225803
+        ]
+      },
+      "properties": {
+        "name": "Budby",
+        "latest_mva": 1.17,
+        "peak_mva": 1.75,
+        "usage_pct": 67.0,
+        "colour": "#aa5400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Budby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.99881,
+          52.214727
+        ]
+      },
+      "properties": {
+        "name": "Bugbrooke",
+        "latest_mva": 4.66,
+        "peak_mva": 6.29,
+        "usage_pct": 74.1,
+        "colour": "#bc4200",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Bugbrooke 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.198745,
+          53.002311
+        ]
+      },
+      "properties": {
+        "name": "Bulwell",
+        "latest_mva": 6.02,
+        "peak_mva": 10.0,
+        "usage_pct": 60.2,
+        "colour": "#996500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Bulwell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.102863,
+          53.04714
+        ]
+      },
+      "properties": {
+        "name": "Calverton",
+        "latest_mva": 1.57,
+        "peak_mva": 2.7,
+        "usage_pct": 58.2,
+        "colour": "#946a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Calverton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.896652,
+          52.243386
+        ]
+      },
+      "properties": {
+        "name": "Campbell Street",
+        "latest_mva": 4.7,
+        "peak_mva": 8.31,
+        "usage_pct": 56.6,
+        "colour": "#906e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Campbell Street 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.515967,
+          52.296466
+        ]
+      },
+      "properties": {
+        "name": "Campion Hills",
+        "latest_mva": 2.92,
+        "peak_mva": 5.28,
+        "usage_pct": 55.3,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Campion Hills 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.689147,
+          52.305252
+        ]
+      },
+      "properties": {
+        "name": "Cannon Street",
+        "latest_mva": 4.31,
+        "peak_mva": 6.96,
+        "usage_pct": 62.0,
+        "colour": "#9e6000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Cannon Street 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.813713,
+          53.169014
+        ]
+      },
+      "properties": {
+        "name": "Carlton-On-Trent",
+        "latest_mva": 0.95,
+        "peak_mva": 2.05,
+        "usage_pct": 46.2,
+        "colour": "#758900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Carlton On Trent 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.3618,
+          52.8411
+        ]
+      },
+      "properties": {
+        "name": "Castle Donington",
+        "latest_mva": 3.82,
+        "peak_mva": 5.16,
+        "usage_pct": 74.1,
+        "colour": "#bc4200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Castle Donington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.151678,
+          52.949441
+        ]
+      },
+      "properties": {
+        "name": "Castle Road",
+        "latest_mva": 5.47,
+        "peak_mva": 9.0,
+        "usage_pct": 60.8,
+        "colour": "#9b6300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Castle Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.991502,
+          53.007018
+        ]
+      },
+      "properties": {
+        "name": "Caythorpe",
+        "latest_mva": 2.93,
+        "peak_mva": 4.13,
+        "usage_pct": 71.0,
+        "colour": "#b54900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Caythorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.440941,
+          52.924815
+        ]
+      },
+      "properties": {
+        "name": "Chaddesden",
+        "latest_mva": 4.03,
+        "peak_mva": 7.92,
+        "usage_pct": 50.9,
+        "colour": "#817d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Chaddesden 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.927158,
+          52.290221
+        ]
+      },
+      "properties": {
+        "name": "Chapel Brampton",
+        "latest_mva": 4.77,
+        "peak_mva": 7.17,
+        "usage_pct": 66.4,
+        "colour": "#a95500",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Chapel Brampton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.996048,
+          53.307038
+        ]
+      },
+      "properties": {
+        "name": "Checkerhouse 11Kv",
+        "latest_mva": 1.6,
+        "peak_mva": 2.61,
+        "usage_pct": 61.2,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Checkerhouse 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.764661,
+          52.03356
+        ]
+      },
+      "properties": {
+        "name": "Childs Way",
+        "latest_mva": 3.01,
+        "peak_mva": 4.48,
+        "usage_pct": 67.0,
+        "colour": "#aa5400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Childs Way 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.22924,
+          52.915692
+        ]
+      },
+      "properties": {
+        "name": "Chilwell",
+        "latest_mva": 2.92,
+        "peak_mva": 4.86,
+        "usage_pct": 60.1,
+        "colour": "#996500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Chilwell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.860873,
+          52.899539
+        ]
+      },
+      "properties": {
+        "name": "Church Street",
+        "latest_mva": 4.9,
+        "peak_mva": 10.24,
+        "usage_pct": 47.8,
+        "colour": "#798500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Church St 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.201777,
+          52.988182
+        ]
+      },
+      "properties": {
+        "name": "Cinderhill",
+        "latest_mva": 4.21,
+        "peak_mva": 7.84,
+        "usage_pct": 53.7,
+        "colour": "#887600",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Cinderhill 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.69533,
+          52.276918
+        ]
+      },
+      "properties": {
+        "name": "Claverdon",
+        "latest_mva": 3.74,
+        "peak_mva": 5.9,
+        "usage_pct": 63.5,
+        "colour": "#a15d00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Claverdon 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.178315,
+          52.904141
+        ]
+      },
+      "properties": {
+        "name": "Clifton",
+        "latest_mva": 5.27,
+        "peak_mva": 9.38,
+        "usage_pct": 56.2,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Clifton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.103505,
+          53.165642
+        ]
+      },
+      "properties": {
+        "name": "Clipstone 11Kv",
+        "latest_mva": 1.07,
+        "peak_mva": 1.82,
+        "usage_pct": 59.0,
+        "colour": "#966800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Clipstone 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.240615,
+          53.278931
+        ]
+      },
+      "properties": {
+        "name": "Clowne",
+        "latest_mva": 1.27,
+        "peak_mva": 2.18,
+        "usage_pct": 58.3,
+        "colour": "#946a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Clowne 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.327485,
+          52.688537
+        ]
+      },
+      "properties": {
+        "name": "Coalville 11Kv",
+        "latest_mva": 3.77,
+        "peak_mva": 8.17,
+        "usage_pct": 46.1,
+        "colour": "#758900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Coalville 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.080226,
+          52.960524
+        ]
+      },
+      "properties": {
+        "name": "Colwick",
+        "latest_mva": 5.38,
+        "peak_mva": 10.25,
+        "usage_pct": 52.5,
+        "colour": "#857900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Colwick 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.464105,
+          52.403172
+        ]
+      },
+      "properties": {
+        "name": "Copsewood",
+        "latest_mva": 3.46,
+        "peak_mva": 6.42,
+        "usage_pct": 54.0,
+        "colour": "#897500",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Copsewood 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.673065,
+          52.498543
+        ]
+      },
+      "properties": {
+        "name": "Corby Central",
+        "latest_mva": 5.3,
+        "peak_mva": 7.29,
+        "usage_pct": 72.7,
+        "colour": "#b94500",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Corby Central 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.030815,
+          52.923867
+        ]
+      },
+      "properties": {
+        "name": "Cotgrave 11Kv",
+        "latest_mva": 1.97,
+        "peak_mva": 3.64,
+        "usage_pct": 54.0,
+        "colour": "#897500",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Cotgrave 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.46672,
+          52.521521
+        ]
+      },
+      "properties": {
+        "name": "Coton Road",
+        "latest_mva": 3.63,
+        "peak_mva": 6.06,
+        "usage_pct": 59.9,
+        "colour": "#986600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Coton Road 33/6.6kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.484217,
+          52.430529
+        ]
+      },
+      "properties": {
+        "name": "Courthouse Green",
+        "latest_mva": 3.29,
+        "peak_mva": 5.88,
+        "usage_pct": 55.9,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Courthouse Green 33/11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.493217,
+          52.449897
+        ]
+      },
+      "properties": {
+        "name": "Coventry Arena",
+        "latest_mva": 2.19,
+        "peak_mva": 4.23,
+        "usage_pct": 51.9,
+        "colour": "#847a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Coventry Arena 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.467478,
+          52.453847
+        ]
+      },
+      "properties": {
+        "name": "Coventry North 11Kv",
+        "latest_mva": 4.77,
+        "peak_mva": 8.96,
+        "usage_pct": 53.3,
+        "colour": "#877700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Coventry North 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.199638,
+          53.274285
+        ]
+      },
+      "properties": {
+        "name": "Craggs Lane",
+        "latest_mva": 1.69,
+        "peak_mva": 2.46,
+        "usage_pct": 68.7,
+        "colour": "#af4f00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Craggs Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.498346,
+          53.036757
+        ]
+      },
+      "properties": {
+        "name": "Cranwell",
+        "latest_mva": 1.31,
+        "peak_mva": 2.27,
+        "usage_pct": 57.9,
+        "colour": "#936b00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Cranwell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.164669,
+          52.352178
+        ]
+      },
+      "properties": {
+        "name": "Crick",
+        "latest_mva": 3.27,
+        "peak_mva": 5.13,
+        "usage_pct": 63.6,
+        "colour": "#a25c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Crick 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.564942,
+          53.102187
+        ]
+      },
+      "properties": {
+        "name": "Cromford",
+        "latest_mva": 0.57,
+        "peak_mva": 4.46,
+        "usage_pct": 12.8,
+        "colour": "#20de00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Cromford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.163956,
+          52.683462
+        ]
+      },
+      "properties": {
+        "name": "Crowland",
+        "latest_mva": 1.7,
+        "peak_mva": 2.83,
+        "usage_pct": 60.2,
+        "colour": "#996500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Crowland 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.156989,
+          53.147631
+        ]
+      },
+      "properties": {
+        "name": "Crown Farm",
+        "latest_mva": 5.28,
+        "peak_mva": 7.91,
+        "usage_pct": 66.8,
+        "colour": "#aa5400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Crown Farm 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.394364,
+          53.163538
+        ]
+      },
+      "properties": {
+        "name": "Danesmoor",
+        "latest_mva": 2.45,
+        "peak_mva": 3.96,
+        "usage_pct": 61.9,
+        "colour": "#9d6100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Danesmoor 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.48571,
+          52.943957
+        ]
+      },
+      "properties": {
+        "name": "Darley Abbey",
+        "latest_mva": 5.09,
+        "peak_mva": 7.97,
+        "usage_pct": 63.9,
+        "colour": "#a25c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Darley Abbey 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.154784,
+          52.25991
+        ]
+      },
+      "properties": {
+        "name": "Daventry 11Kv",
+        "latest_mva": 3.27,
+        "peak_mva": 5.92,
+        "usage_pct": 55.3,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Daventry 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.429915,
+          53.015635
+        ]
+      },
+      "properties": {
+        "name": "Denby",
+        "latest_mva": 3.04,
+        "peak_mva": 4.69,
+        "usage_pct": 64.8,
+        "colour": "#a55900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Denby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.776437,
+          52.217719
+        ]
+      },
+      "properties": {
+        "name": "Denton",
+        "latest_mva": 2.09,
+        "peak_mva": 3.52,
+        "usage_pct": 59.4,
+        "colour": "#976700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Denton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.815012,
+          52.445487
+        ]
+      },
+      "properties": {
+        "name": "Desborough",
+        "latest_mva": 2.63,
+        "peak_mva": 4.25,
+        "usage_pct": 61.9,
+        "colour": "#9d6100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Desborough 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.27146,
+          52.639571
+        ]
+      },
+      "properties": {
+        "name": "Desford",
+        "latest_mva": 4.28,
+        "peak_mva": 6.85,
+        "usage_pct": 62.4,
+        "colour": "#9f5f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Desford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.506661,
+          52.38838
+        ]
+      },
+      "properties": {
+        "name": "Dillotford Avenue",
+        "latest_mva": 3.7,
+        "peak_mva": 6.06,
+        "usage_pct": 61.0,
+        "colour": "#9b6300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Dillotford Ave 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.615559,
+          53.206017
+        ]
+      },
+      "properties": {
+        "name": "Doddington Park",
+        "latest_mva": 3.31,
+        "peak_mva": 5.76,
+        "usage_pct": 57.4,
+        "colour": "#926c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Doddington Park 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.188961,
+          52.915491
+        ]
+      },
+      "properties": {
+        "name": "Donington",
+        "latest_mva": 3.34,
+        "peak_mva": 4.92,
+        "usage_pct": 68.0,
+        "colour": "#ad5100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Donington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.276221,
+          52.848831
+        ]
+      },
+      "properties": {
+        "name": "Dowsby Fen",
+        "latest_mva": 2.57,
+        "peak_mva": 4.27,
+        "usage_pct": 60.1,
+        "colour": "#996500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Dowsby Fen 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.471527,
+          52.919579
+        ]
+      },
+      "properties": {
+        "name": "Eagle Centre",
+        "latest_mva": 3.26,
+        "peak_mva": 5.58,
+        "usage_pct": 58.4,
+        "colour": "#946a00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Eagle Centre 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.760513,
+          52.26284
+        ]
+      },
+      "properties": {
+        "name": "Earls Barton",
+        "latest_mva": 0.94,
+        "peak_mva": 1.58,
+        "usage_pct": 59.8,
+        "colour": "#986600",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Earls Barton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.696896,
+          52.511143
+        ]
+      },
+      "properties": {
+        "name": "Earlstrees",
+        "latest_mva": 4.48,
+        "peak_mva": 7.42,
+        "usage_pct": 60.4,
+        "colour": "#9a6400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Earlstrees 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.181444,
+          52.843771
+        ]
+      },
+      "properties": {
+        "name": "East Leake",
+        "latest_mva": 5.42,
+        "peak_mva": 5.85,
+        "usage_pct": 92.7,
+        "colour": "#ec1200",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "East Leake 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.607517,
+          52.828223
+        ]
+      },
+      "properties": {
+        "name": "Easton",
+        "latest_mva": 1.86,
+        "peak_mva": 2.82,
+        "usage_pct": 66.0,
+        "colour": "#a85600",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Easton 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.36625,
+          53.303233
+        ]
+      },
+      "properties": {
+        "name": "Eckington",
+        "latest_mva": 2.35,
+        "peak_mva": 4.25,
+        "usage_pct": 55.2,
+        "colour": "#8c7200",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Eckington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.771519,
+          52.04077
+        ]
+      },
+      "properties": {
+        "name": "Eldergate",
+        "latest_mva": 1.57,
+        "peak_mva": 3.79,
+        "usage_pct": 41.5,
+        "colour": "#699500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Eldergate 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.931317,
+          52.242249
+        ]
+      },
+      "properties": {
+        "name": "Ellesmere Avenue",
+        "latest_mva": 3.85,
+        "peak_mva": 7.1,
+        "usage_pct": 54.2,
+        "colour": "#8a7400",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Ellesmere Avenue 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.595724,
+          52.662078
+        ]
+      },
+      "properties": {
+        "name": "Empingham",
+        "latest_mva": 2.91,
+        "peak_mva": 3.83,
+        "usage_pct": 75.8,
+        "colour": "#c13d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Empingham 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.333111,
+          53.257326
+        ]
+      },
+      "properties": {
+        "name": "Erin Road",
+        "latest_mva": 1.57,
+        "peak_mva": 2.5,
+        "usage_pct": 62.6,
+        "colour": "#9f5f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Erin Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.652537,
+          52.685996
+        ]
+      },
+      "properties": {
+        "name": "Exton",
+        "latest_mva": 0.91,
+        "peak_mva": 1.54,
+        "usage_pct": 59.0,
+        "colour": "#966800",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Exton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.673087,
+          53.2801
+        ]
+      },
+      "properties": {
+        "name": "Eyam",
+        "latest_mva": 1.82,
+        "peak_mva": 3.56,
+        "usage_pct": 51.2,
+        "colour": "#827c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Eyam 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.93346,
+          52.471446
+        ]
+      },
+      "properties": {
+        "name": "Farndon Road",
+        "latest_mva": 3.13,
+        "peak_mva": 5.34,
+        "usage_pct": 58.5,
+        "colour": "#956900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Farndon Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.023299,
+          53.104971
+        ]
+      },
+      "properties": {
+        "name": "Farnsfield",
+        "latest_mva": 2.41,
+        "peak_mva": 3.56,
+        "usage_pct": 67.7,
+        "colour": "#ac5200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Farnsfield 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.677196,
+          52.034471
+        ]
+      },
+      "properties": {
+        "name": "Fen Farm",
+        "latest_mva": 3.82,
+        "peak_mva": 4.79,
+        "usage_pct": 79.7,
+        "colour": "#cb3300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Fen Farm 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.777191,
+          53.042251
+        ]
+      },
+      "properties": {
+        "name": "Fernwood",
+        "latest_mva": 1.15,
+        "peak_mva": 19.06,
+        "usage_pct": 6.1,
+        "colour": "#0fef00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Fernwood 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.728622,
+          52.403314
+        ]
+      },
+      "properties": {
+        "name": "Field Street",
+        "latest_mva": 5.81,
+        "peak_mva": 9.84,
+        "usage_pct": 59.1,
+        "colour": "#966800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Field Street 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.415448,
+          53.238341
+        ]
+      },
+      "properties": {
+        "name": "Fiskerton",
+        "latest_mva": 2.46,
+        "peak_mva": 3.85,
+        "usage_pct": 63.9,
+        "colour": "#a25c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Fiskerton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.781924,
+          53.215288
+        ]
+      },
+      "properties": {
+        "name": "Flagg",
+        "latest_mva": 1.84,
+        "peak_mva": 3.13,
+        "usage_pct": 59.0,
+        "colour": "#966800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Flagg 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.706768,
+          52.048358
+        ]
+      },
+      "properties": {
+        "name": "Fox Milne",
+        "latest_mva": 4.95,
+        "peak_mva": 6.79,
+        "usage_pct": 72.9,
+        "colour": "#b94500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Fox Milne 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.485186,
+          52.201766
+        ]
+      },
+      "properties": {
+        "name": "Gaydon",
+        "latest_mva": 3.27,
+        "peak_mva": 7.41,
+        "usage_pct": 44.1,
+        "colour": "#708e00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Gaydon 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.090725,
+          52.985191
+        ]
+      },
+      "properties": {
+        "name": "Gedling",
+        "latest_mva": 3.27,
+        "peak_mva": 5.56,
+        "usage_pct": 58.7,
+        "colour": "#956900",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Gedling 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.443333,
+          52.501482
+        ]
+      },
+      "properties": {
+        "name": "Gipsy Lane",
+        "latest_mva": 2.96,
+        "peak_mva": 5.3,
+        "usage_pct": 55.8,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Gipsy Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.383914,
+          53.199791
+        ]
+      },
+      "properties": {
+        "name": "Grassmoor",
+        "latest_mva": 4.73,
+        "peak_mva": 7.72,
+        "usage_pct": 61.2,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Grassmoor 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.294801,
+          52.968797
+        ]
+      },
+      "properties": {
+        "name": "Great Hale",
+        "latest_mva": 2.14,
+        "peak_mva": 3.38,
+        "usage_pct": 63.4,
+        "colour": "#a15d00",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Great Hale 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.589414,
+          52.758468
+        ]
+      },
+      "properties": {
+        "name": "Gresley 11Kv",
+        "latest_mva": 3.03,
+        "peak_mva": 5.8,
+        "usage_pct": 52.3,
+        "colour": "#857900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Gresley 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.172885,
+          52.650826
+        ]
+      },
+      "properties": {
+        "name": "Groby Road",
+        "latest_mva": 5.33,
+        "peak_mva": 7.67,
+        "usage_pct": 69.5,
+        "colour": "#b14d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Groby Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.342202,
+          53.3282
+        ]
+      },
+      "properties": {
+        "name": "Halfway",
+        "latest_mva": 1.3,
+        "peak_mva": 1.37,
+        "usage_pct": 94.9,
+        "colour": "#f10d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Halfway 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.078433,
+          52.659065
+        ]
+      },
+      "properties": {
+        "name": "Hamilton",
+        "latest_mva": 5.36,
+        "peak_mva": 7.05,
+        "usage_pct": 76.1,
+        "colour": "#c13d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Hamilton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.805733,
+          52.106604
+        ]
+      },
+      "properties": {
+        "name": "Hanslope Park",
+        "latest_mva": 1.92,
+        "peak_mva": 2.72,
+        "usage_pct": 70.5,
+        "colour": "#b34b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Hanslope Park 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.430707,
+          52.227274
+        ]
+      },
+      "properties": {
+        "name": "Harbury 11Kv",
+        "latest_mva": 1.89,
+        "peak_mva": 4.35,
+        "usage_pct": 43.4,
+        "colour": "#6e9000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Harbury 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.604735,
+          52.206365
+        ]
+      },
+      "properties": {
+        "name": "Harrold",
+        "latest_mva": 0.0,
+        "peak_mva": 0.0,
+        "usage_pct": 0,
+        "colour": "#00ff00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Harrold 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.681599,
+          52.863811
+        ]
+      },
+      "properties": {
+        "name": "Hatton",
+        "latest_mva": 8.67,
+        "peak_mva": 10.79,
+        "usage_pct": 80.4,
+        "colour": "#cc3200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Hatton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.805257,
+          53.049998
+        ]
+      },
+      "properties": {
+        "name": "Hawton 11Kv",
+        "latest_mva": 2.43,
+        "peak_mva": 4.85,
+        "usage_pct": 50.0,
+        "colour": "#7f7f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Hawton 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.713043,
+          52.485526
+        ]
+      },
+      "properties": {
+        "name": "Hazelwood",
+        "latest_mva": 5.13,
+        "peak_mva": 9.57,
+        "usage_pct": 53.6,
+        "colour": "#887600",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Hazelwood 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.362306,
+          53.021423
+        ]
+      },
+      "properties": {
+        "name": "Heanor 11Kv",
+        "latest_mva": 5.49,
+        "peak_mva": 9.7,
+        "usage_pct": 56.6,
+        "colour": "#906e00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Heanor 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.121369,
+          52.6295
+        ]
+      },
+      "properties": {
+        "name": "Highfields",
+        "latest_mva": 3.08,
+        "peak_mva": 6.19,
+        "usage_pct": 49.7,
+        "colour": "#7e8000",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Highfields 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.220317,
+          52.367006
+        ]
+      },
+      "properties": {
+        "name": "Hillmorton",
+        "latest_mva": 3.99,
+        "peak_mva": 6.47,
+        "usage_pct": 61.6,
+        "colour": "#9d6100",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Hillmorton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.18754,
+          52.630547
+        ]
+      },
+      "properties": {
+        "name": "Hockley Farm Road",
+        "latest_mva": 5.0,
+        "peak_mva": 7.47,
+        "usage_pct": 66.9,
+        "colour": "#aa5400",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Hockley Farm Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.029522,
+          52.816907
+        ]
+      },
+      "properties": {
+        "name": "Holbeach",
+        "latest_mva": 4.2,
+        "peak_mva": 6.46,
+        "usage_pct": 65.1,
+        "colour": "#a55900",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Holbeach 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.164956,
+          53.313347
+        ]
+      },
+      "properties": {
+        "name": "Holme Carr",
+        "latest_mva": 2.41,
+        "peak_mva": 3.54,
+        "usage_pct": 68.0,
+        "colour": "#ad5100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Holme Carr 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.91981,
+          52.775243
+        ]
+      },
+      "properties": {
+        "name": "Holwell",
+        "latest_mva": 2.92,
+        "peak_mva": 4.54,
+        "usage_pct": 64.4,
+        "colour": "#a45a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Holwell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.543392,
+          52.41717
+        ]
+      },
+      "properties": {
+        "name": "Holyhead Road",
+        "latest_mva": 2.75,
+        "peak_mva": 4.96,
+        "usage_pct": 55.5,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Holyhead Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.11226,
+          53.218191
+        ]
+      },
+      "properties": {
+        "name": "Horncastle",
+        "latest_mva": 4.19,
+        "peak_mva": 6.39,
+        "usage_pct": 65.6,
+        "colour": "#a75700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Horncastle 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.198664,
+          53.041306
+        ]
+      },
+      "properties": {
+        "name": "Hucknall",
+        "latest_mva": 4.64,
+        "peak_mva": 8.54,
+        "usage_pct": 54.3,
+        "colour": "#8a7400",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Hucknall 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.290854,
+          53.127568
+        ]
+      },
+      "properties": {
+        "name": "Huthwaite",
+        "latest_mva": 3.03,
+        "peak_mva": 6.14,
+        "usage_pct": 49.3,
+        "colour": "#7d8100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Huthwaite 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.3245,
+          52.9759
+        ]
+      },
+      "properties": {
+        "name": "Ilkeston",
+        "latest_mva": 4.37,
+        "peak_mva": 7.42,
+        "usage_pct": 58.9,
+        "colour": "#966800",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Ilkeston 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.463668,
+          52.879091
+        ]
+      },
+      "properties": {
+        "name": "Infinity Park",
+        "latest_mva": 1.7,
+        "peak_mva": 2.82,
+        "usage_pct": 60.4,
+        "colour": "#996500",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Infinity Park 33 11 Kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.331358,
+          53.18018
+        ]
+      },
+      "properties": {
+        "name": "Ingoldmells",
+        "latest_mva": 2.23,
+        "peak_mva": 4.08,
+        "usage_pct": 54.5,
+        "colour": "#8b7300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Ingoldmells 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.346415,
+          52.698972
+        ]
+      },
+      "properties": {
+        "name": "Interlink Park",
+        "latest_mva": 2.01,
+        "peak_mva": 2.68,
+        "usage_pct": 75.0,
+        "colour": "#bf3f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Interlink Park 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.61411,
+          52.319833
+        ]
+      },
+      "properties": {
+        "name": "Irthlingborough 11Kv",
+        "latest_mva": 4.07,
+        "peak_mva": 6.25,
+        "usage_pct": 65.1,
+        "colour": "#a65800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Irthlingborough 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.164464,
+          52.626566
+        ]
+      },
+      "properties": {
+        "name": "Jupiter",
+        "latest_mva": 4.9,
+        "peak_mva": 8.08,
+        "usage_pct": 60.6,
+        "colour": "#9a6400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Jupiter 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.584592,
+          52.337184
+        ]
+      },
+      "properties": {
+        "name": "Kenilworth",
+        "latest_mva": 0.0,
+        "peak_mva": 0.0,
+        "usage_pct": 0,
+        "colour": "#00ff00",
+        "latest_date": "2025-11-26T00:00:00",
+        "substation_raw": "Kenilworth 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.735124,
+          52.425231
+        ]
+      },
+      "properties": {
+        "name": "Kettering North",
+        "latest_mva": 17.08,
+        "peak_mva": 17.08,
+        "usage_pct": 100.0,
+        "colour": "#ff0000",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Kettering North 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.079828,
+          52.869097
+        ]
+      },
+      "properties": {
+        "name": "Keyworth",
+        "latest_mva": 2.7,
+        "peak_mva": 4.07,
+        "usage_pct": 66.3,
+        "colour": "#a95500",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Keyworth 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.02335,
+          52.537348
+        ]
+      },
+      "properties": {
+        "name": "Kibworth 11Kv",
+        "latest_mva": 3.28,
+        "peak_mva": 5.16,
+        "usage_pct": 63.6,
+        "colour": "#a25c00",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Kibworth 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.825504,
+          52.049314
+        ]
+      },
+      "properties": {
+        "name": "Kiln Farm",
+        "latest_mva": 4.54,
+        "peak_mva": 6.77,
+        "usage_pct": 67.1,
+        "colour": "#ab5300",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Kiln Farm 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.900539,
+          52.265081
+        ]
+      },
+      "properties": {
+        "name": "Kingsthorpe",
+        "latest_mva": 3.83,
+        "peak_mva": 6.64,
+        "usage_pct": 57.6,
+        "colour": "#926c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Kingsthorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.687363,
+          52.04123
+        ]
+      },
+      "properties": {
+        "name": "Kingston",
+        "latest_mva": 5.48,
+        "peak_mva": 6.94,
+        "usage_pct": 78.9,
+        "colour": "#c93500",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Kingston 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.057579,
+          52.921894
+        ]
+      },
+      "properties": {
+        "name": "Kirton",
+        "latest_mva": 1.86,
+        "peak_mva": 3.06,
+        "usage_pct": 60.7,
+        "colour": "#9a6400",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Kirton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.436443,
+          52.529948
+        ]
+      },
+      "properties": {
+        "name": "Langdale Drive",
+        "latest_mva": 3.88,
+        "peak_mva": 6.67,
+        "usage_pct": 58.2,
+        "colour": "#946a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Langdale Drive 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.124674,
+          53.012239
+        ]
+      },
+      "properties": {
+        "name": "Langrick",
+        "latest_mva": 1.84,
+        "peak_mva": 3.05,
+        "usage_pct": 60.4,
+        "colour": "#996500",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Langrick 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.288151,
+          52.375471
+        ]
+      },
+      "properties": {
+        "name": "Lawford",
+        "latest_mva": 3.51,
+        "peak_mva": 6.21,
+        "usage_pct": 56.5,
+        "colour": "#906e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Lawford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.577,
+          53.045958
+        ]
+      },
+      "properties": {
+        "name": "Leadenham",
+        "latest_mva": 2.06,
+        "peak_mva": 3.47,
+        "usage_pct": 59.3,
+        "colour": "#976700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Leadenham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.141784,
+          52.623662
+        ]
+      },
+      "properties": {
+        "name": "Leicester 11Kv",
+        "latest_mva": 3.73,
+        "peak_mva": 6.01,
+        "usage_pct": 62.0,
+        "colour": "#9e6000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Leicester 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.143458,
+          52.646859
+        ]
+      },
+      "properties": {
+        "name": "Leicester North 11Kv",
+        "latest_mva": 4.95,
+        "peak_mva": 6.45,
+        "usage_pct": 76.7,
+        "colour": "#c33b00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Leicester North 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.18878,
+          52.944019
+        ]
+      },
+      "properties": {
+        "name": "Lenton",
+        "latest_mva": 3.85,
+        "peak_mva": 5.95,
+        "usage_pct": 64.6,
+        "colour": "#a45a00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Lenton 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.191059,
+          53.141557
+        ]
+      },
+      "properties": {
+        "name": "Lime Tree Place",
+        "latest_mva": 5.25,
+        "peak_mva": 8.96,
+        "usage_pct": 58.6,
+        "colour": "#956900",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Lime Tree Place 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.309009,
+          52.959845
+        ]
+      },
+      "properties": {
+        "name": "Little Hallam",
+        "latest_mva": 3.96,
+        "peak_mva": 8.87,
+        "usage_pct": 44.6,
+        "colour": "#718d00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Little Hallam 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.679584,
+          52.287515
+        ]
+      },
+      "properties": {
+        "name": "Little Irchester",
+        "latest_mva": 4.3,
+        "peak_mva": 6.67,
+        "usage_pct": 64.4,
+        "colour": "#a45a00",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Little Irchester 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.540252,
+          52.27211
+        ]
+      },
+      "properties": {
+        "name": "Lockheed",
+        "latest_mva": 1.47,
+        "peak_mva": 3.47,
+        "usage_pct": 42.5,
+        "colour": "#6c9200",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Lockheed 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2749,
+          52.898
+        ]
+      },
+      "properties": {
+        "name": "Long Eaton",
+        "latest_mva": 2.42,
+        "peak_mva": 3.89,
+        "usage_pct": 62.2,
+        "colour": "#9e6000",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Long Eaton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.113698,
+          52.778403
+        ]
+      },
+      "properties": {
+        "name": "Long Sutton",
+        "latest_mva": 4.56,
+        "peak_mva": 6.82,
+        "usage_pct": 66.9,
+        "colour": "#aa5400",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Long Sutton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.65917,
+          53.094844
+        ]
+      },
+      "properties": {
+        "name": "Longcliffe",
+        "latest_mva": 3.08,
+        "peak_mva": 4.0,
+        "usage_pct": 77.0,
+        "colour": "#c43a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Longcliffe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.216636,
+          52.455482
+        ]
+      },
+      "properties": {
+        "name": "Lutterworth",
+        "latest_mva": 3.04,
+        "peak_mva": 5.0,
+        "usage_pct": 60.9,
+        "colour": "#9b6300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Lutterworth 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.52009,
+          52.920702
+        ]
+      },
+      "properties": {
+        "name": "Mackworth",
+        "latest_mva": 5.42,
+        "peak_mva": 9.41,
+        "usage_pct": 57.6,
+        "colour": "#926c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Mackworth 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.250546,
+          52.44921
+        ]
+      },
+      "properties": {
+        "name": "Magna Park",
+        "latest_mva": 1.48,
+        "peak_mva": 2.65,
+        "usage_pct": 55.8,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Magna Park 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.199608,
+          53.15615
+        ]
+      },
+      "properties": {
+        "name": "Mansfield 11Kv",
+        "latest_mva": 5.57,
+        "peak_mva": 9.55,
+        "usage_pct": 58.4,
+        "colour": "#946a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Mansfield 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.13333,
+          52.63883
+        ]
+      },
+      "properties": {
+        "name": "Mansfield Street",
+        "latest_mva": 4.05,
+        "peak_mva": 7.86,
+        "usage_pct": 51.6,
+        "colour": "#837b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Mansfield St 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.375109,
+          52.726504
+        ]
+      },
+      "properties": {
+        "name": "Mantle Lane",
+        "latest_mva": 0.0,
+        "peak_mva": 0.0,
+        "usage_pct": 0,
+        "colour": "#00ff00",
+        "latest_date": "2025-11-16T00:00:00",
+        "substation_raw": "Mantle Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.095837,
+          53.29482
+        ]
+      },
+      "properties": {
+        "name": "Manton",
+        "latest_mva": 3.1,
+        "peak_mva": 4.77,
+        "usage_pct": 64.9,
+        "colour": "#a55900",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Manton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.130823,
+          52.970425
+        ]
+      },
+      "properties": {
+        "name": "Mapperley",
+        "latest_mva": 5.25,
+        "peak_mva": 8.9,
+        "usage_pct": 58.9,
+        "colour": "#966800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Mapperley 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.802617,
+          52.879113
+        ]
+      },
+      "properties": {
+        "name": "Marchington",
+        "latest_mva": 2.12,
+        "peak_mva": 4.07,
+        "usage_pct": 52.2,
+        "colour": "#857900",
+        "latest_date": "2026-02-15T00:00:00",
+        "substation_raw": "Marchington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.301201,
+          52.678181
+        ]
+      },
+      "properties": {
+        "name": "Market Deeping",
+        "latest_mva": 2.55,
+        "peak_mva": 4.55,
+        "usage_pct": 56.2,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Market Deeping 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.902446,
+          52.479532
+        ]
+      },
+      "properties": {
+        "name": "Market Harborough",
+        "latest_mva": 3.23,
+        "peak_mva": 5.77,
+        "usage_pct": 56.0,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Market Harborough 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.666538,
+          52.75866
+        ]
+      },
+      "properties": {
+        "name": "Market Overton",
+        "latest_mva": 0.96,
+        "peak_mva": 1.71,
+        "usage_pct": 56.4,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Market Overton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.134122,
+          52.990145
+        ]
+      },
+      "properties": {
+        "name": "Marlborough Road",
+        "latest_mva": 3.88,
+        "peak_mva": 7.46,
+        "usage_pct": 52.0,
+        "colour": "#847a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Marlborough Road 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.758884,
+          52.062154
+        ]
+      },
+      "properties": {
+        "name": "Marlborough Street",
+        "latest_mva": 5.14,
+        "peak_mva": 7.78,
+        "usage_pct": 66.1,
+        "colour": "#a85600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Marlborough Street 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.013723,
+          52.961888
+        ]
+      },
+      "properties": {
+        "name": "Marsh Lane",
+        "latest_mva": 3.24,
+        "peak_mva": 4.41,
+        "usage_pct": 73.6,
+        "colour": "#bb4300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Marsh Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.550879,
+          53.138819
+        ]
+      },
+      "properties": {
+        "name": "Matlock",
+        "latest_mva": 2.62,
+        "peak_mva": 5.43,
+        "usage_pct": 48.3,
+        "colour": "#7b8300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Matlock 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.375719,
+          53.102226
+        ]
+      },
+      "properties": {
+        "name": "Meadow Lane",
+        "latest_mva": 2.41,
+        "peak_mva": 5.56,
+        "usage_pct": 43.4,
+        "colour": "#6e9000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Meadow Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.433655,
+          52.809274
+        ]
+      },
+      "properties": {
+        "name": "Melbourne",
+        "latest_mva": 2.93,
+        "peak_mva": 3.97,
+        "usage_pct": 73.7,
+        "colour": "#bb4300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Melbourne 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.869689,
+          52.764357
+        ]
+      },
+      "properties": {
+        "name": "Melton Mowbray 11Kv",
+        "latest_mva": 4.92,
+        "peak_mva": 8.65,
+        "usage_pct": 56.8,
+        "colour": "#906e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Melton Mowbray 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.409248,
+          53.135118
+        ]
+      },
+      "properties": {
+        "name": "Metheringham",
+        "latest_mva": 2.63,
+        "peak_mva": 4.9,
+        "usage_pct": 53.7,
+        "colour": "#887600",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Metheringham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.374304,
+          52.556273
+        ]
+      },
+      "properties": {
+        "name": "Middlefield",
+        "latest_mva": 3.87,
+        "peak_mva": 6.94,
+        "usage_pct": 55.8,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Middlefield 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.616051,
+          53.15769
+        ]
+      },
+      "properties": {
+        "name": "Millclose",
+        "latest_mva": 3.41,
+        "peak_mva": 4.84,
+        "usage_pct": 70.5,
+        "colour": "#b34b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Millclose 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.969127,
+          53.448278
+        ]
+      },
+      "properties": {
+        "name": "Misson",
+        "latest_mva": 2.03,
+        "peak_mva": 2.91,
+        "usage_pct": 69.8,
+        "colour": "#b24c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Misson 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.843895,
+          53.434313
+        ]
+      },
+      "properties": {
+        "name": "Misterton",
+        "latest_mva": 2.22,
+        "peak_mva": 3.15,
+        "usage_pct": 70.6,
+        "colour": "#b34b00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Misterton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.553068,
+          52.740888
+        ]
+      },
+      "properties": {
+        "name": "Moira",
+        "latest_mva": 1.74,
+        "peak_mva": 3.59,
+        "usage_pct": 48.3,
+        "colour": "#7b8300",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Moira 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.295399,
+          53.023185
+        ]
+      },
+      "properties": {
+        "name": "Moorgreen",
+        "latest_mva": 3.63,
+        "peak_mva": 6.34,
+        "usage_pct": 57.3,
+        "colour": "#926c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Moorgreen 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.4137,
+          52.9684
+        ]
+      },
+      "properties": {
+        "name": "Morley",
+        "latest_mva": 1.51,
+        "peak_mva": 2.56,
+        "usage_pct": 59.1,
+        "colour": "#966800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Morley 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.014602,
+          52.969356
+        ]
+      },
+      "properties": {
+        "name": "Mount Bridge",
+        "latest_mva": 3.92,
+        "peak_mva": 6.24,
+        "usage_pct": 62.9,
+        "colour": "#a05e00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Mount Bridge Boston 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.132355,
+          52.723921
+        ]
+      },
+      "properties": {
+        "name": "Mountsorrel",
+        "latest_mva": 4.25,
+        "peak_mva": 7.11,
+        "usage_pct": 59.7,
+        "colour": "#986600",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Mountsorrel 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.361661,
+          52.676302
+        ]
+      },
+      "properties": {
+        "name": "Nailstone",
+        "latest_mva": 1.58,
+        "peak_mva": 2.54,
+        "usage_pct": 62.2,
+        "colour": "#9e6000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Nailstone 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.629136,
+          52.91325
+        ]
+      },
+      "properties": {
+        "name": "New Beacon Road",
+        "latest_mva": 3.67,
+        "peak_mva": 6.51,
+        "usage_pct": 56.3,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "New Beacon Road Grantham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.798637,
+          53.078294
+        ]
+      },
+      "properties": {
+        "name": "Newark Junction",
+        "latest_mva": 6.18,
+        "peak_mva": 10.14,
+        "usage_pct": 61.0,
+        "colour": "#9b6300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Newark Junction 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.499105,
+          52.486044
+        ]
+      },
+      "properties": {
+        "name": "Newdigate",
+        "latest_mva": 2.81,
+        "peak_mva": 5.15,
+        "usage_pct": 54.5,
+        "colour": "#8b7300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Newdigate 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.725875,
+          52.075935
+        ]
+      },
+      "properties": {
+        "name": "Newport Pagnell",
+        "latest_mva": 4.22,
+        "peak_mva": 7.02,
+        "usage_pct": 60.1,
+        "colour": "#996500",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Newport Pagnell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.753031,
+          51.990459
+        ]
+      },
+      "properties": {
+        "name": "Newton Road",
+        "latest_mva": 2.24,
+        "peak_mva": 4.29,
+        "usage_pct": 52.4,
+        "colour": "#857900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Newton Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.492395,
+          52.899129
+        ]
+      },
+      "properties": {
+        "name": "Normanton",
+        "latest_mva": 7.21,
+        "peak_mva": 11.67,
+        "usage_pct": 61.8,
+        "colour": "#9d6100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Normanton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.599573,
+          53.192534
+        ]
+      },
+      "properties": {
+        "name": "North Hykeham",
+        "latest_mva": 2.53,
+        "peak_mva": 4.5,
+        "usage_pct": 56.2,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "North Hykeham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.882525,
+          53.372153
+        ]
+      },
+      "properties": {
+        "name": "North Wheatley",
+        "latest_mva": 2.05,
+        "peak_mva": 3.57,
+        "usage_pct": 57.5,
+        "colour": "#926c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "North Wheatley 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.163492,
+          52.93498
+        ]
+      },
+      "properties": {
+        "name": "North Wilford",
+        "latest_mva": 6.26,
+        "peak_mva": 10.67,
+        "usage_pct": 58.6,
+        "colour": "#956900",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "North Wilford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.881138,
+          52.228963
+        ]
+      },
+      "properties": {
+        "name": "Northampton 11Kv",
+        "latest_mva": 6.31,
+        "peak_mva": 10.68,
+        "usage_pct": 59.1,
+        "colour": "#966800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Northampton 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.837175,
+          52.243301
+        ]
+      },
+      "properties": {
+        "name": "Northampton East 11Kv",
+        "latest_mva": 2.54,
+        "peak_mva": 5.19,
+        "usage_pct": 48.9,
+        "colour": "#7c8200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Northampton East 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.913072,
+          52.245723
+        ]
+      },
+      "properties": {
+        "name": "Northampton West 11Kv",
+        "latest_mva": 4.57,
+        "peak_mva": 8.22,
+        "usage_pct": 55.6,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Northampton West 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.48814,
+          52.512131
+        ]
+      },
+      "properties": {
+        "name": "Nuneaton 11Kv",
+        "latest_mva": 3.73,
+        "peak_mva": 5.93,
+        "usage_pct": 62.9,
+        "colour": "#a05e00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Nuneaton 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.70937,
+          52.668153
+        ]
+      },
+      "properties": {
+        "name": "Oakham 11Kv",
+        "latest_mva": 4.06,
+        "peak_mva": 6.4,
+        "usage_pct": 63.4,
+        "colour": "#a15d00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Oakham 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.730631,
+          52.464418
+        ]
+      },
+      "properties": {
+        "name": "Oakley",
+        "latest_mva": 1.33,
+        "peak_mva": 2.2,
+        "usage_pct": 60.4,
+        "colour": "#9a6400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Oakley 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.985084,
+          52.798061
+        ]
+      },
+      "properties": {
+        "name": "Old Dalby",
+        "latest_mva": 1.59,
+        "peak_mva": 2.39,
+        "usage_pct": 66.8,
+        "colour": "#aa5400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Old Dalby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.023185,
+          53.195034
+        ]
+      },
+      "properties": {
+        "name": "Ollerton",
+        "latest_mva": 2.5,
+        "peak_mva": 2.66,
+        "usage_pct": 94.2,
+        "colour": "#f00e00",
+        "latest_date": "2026-01-29T00:00:00",
+        "substation_raw": "Ollerton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.711285,
+          52.153873
+        ]
+      },
+      "properties": {
+        "name": "Olney",
+        "latest_mva": 2.31,
+        "peak_mva": 4.3,
+        "usage_pct": 53.7,
+        "colour": "#887600",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Olney 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.949814,
+          53.312978
+        ]
+      },
+      "properties": {
+        "name": "Ordsall Road",
+        "latest_mva": 2.03,
+        "peak_mva": 3.54,
+        "usage_pct": 57.4,
+        "colour": "#926c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Ordsall Road 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.37767,
+          52.629064
+        ]
+      },
+      "properties": {
+        "name": "Osbaston",
+        "latest_mva": 1.99,
+        "peak_mva": 3.57,
+        "usage_pct": 55.8,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Osbaston 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.473064,
+          52.495331
+        ]
+      },
+      "properties": {
+        "name": "Oundle",
+        "latest_mva": 2.19,
+        "peak_mva": 3.78,
+        "usage_pct": 57.9,
+        "colour": "#936b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Oundle 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.738832,
+          52.299311
+        ]
+      },
+      "properties": {
+        "name": "Park Farm",
+        "latest_mva": 4.13,
+        "peak_mva": 7.34,
+        "usage_pct": 56.2,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Park Farm 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.957619,
+          52.217966
+        ]
+      },
+      "properties": {
+        "name": "Pineham",
+        "latest_mva": 1.61,
+        "peak_mva": 2.31,
+        "usage_pct": 69.9,
+        "colour": "#b24c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Pineham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.612862,
+          52.615901
+        ]
+      },
+      "properties": {
+        "name": "Polesworth",
+        "latest_mva": 2.0,
+        "peak_mva": 3.75,
+        "usage_pct": 53.4,
+        "colour": "#887600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Polesworth 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.761691,
+          52.045037
+        ]
+      },
+      "properties": {
+        "name": "Portway",
+        "latest_mva": 2.49,
+        "peak_mva": 5.73,
+        "usage_pct": 43.5,
+        "colour": "#6e9000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Portway 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.414489,
+          52.330467
+        ]
+      },
+      "properties": {
+        "name": "Princethorpe",
+        "latest_mva": 2.13,
+        "peak_mva": 4.08,
+        "usage_pct": 52.4,
+        "colour": "#857900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Princethorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.720698,
+          52.374881
+        ]
+      },
+      "properties": {
+        "name": "Pytchley Road",
+        "latest_mva": 2.37,
+        "peak_mva": 3.36,
+        "usage_pct": 70.3,
+        "colour": "#b34b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Pytchley Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.431253,
+          53.233385
+        ]
+      },
+      "properties": {
+        "name": "Queens Park",
+        "latest_mva": 4.88,
+        "peak_mva": 8.38,
+        "usage_pct": 58.3,
+        "colour": "#946a00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Queens Park 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.173867,
+          52.749272
+        ]
+      },
+      "properties": {
+        "name": "Quorn",
+        "latest_mva": 5.33,
+        "peak_mva": 10.1,
+        "usage_pct": 52.7,
+        "colour": "#867800",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Quorn 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.548337,
+          52.344901
+        ]
+      },
+      "properties": {
+        "name": "Raunds",
+        "latest_mva": 2.29,
+        "peak_mva": 3.58,
+        "usage_pct": 63.9,
+        "colour": "#a25c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Raunds 11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.599699,
+          53.000525
+        ]
+      },
+      "properties": {
+        "name": "Ravensdale Park",
+        "latest_mva": 1.23,
+        "peak_mva": 2.15,
+        "usage_pct": 57.3,
+        "colour": "#926c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Ravensdale Park 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.138387,
+          52.63412
+        ]
+      },
+      "properties": {
+        "name": "Redcross Street",
+        "latest_mva": 4.74,
+        "peak_mva": 7.77,
+        "usage_pct": 61.0,
+        "colour": "#9b6300",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Redcross Street 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.406443,
+          53.057653
+        ]
+      },
+      "properties": {
+        "name": "Ripley",
+        "latest_mva": 3.7,
+        "peak_mva": 6.16,
+        "usage_pct": 60.2,
+        "colour": "#996500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Ripley 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.890972,
+          52.152733
+        ]
+      },
+      "properties": {
+        "name": "Roade",
+        "latest_mva": 1.57,
+        "peak_mva": 2.77,
+        "usage_pct": 56.8,
+        "colour": "#906e00",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Roade 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.580113,
+          53.243665
+        ]
+      },
+      "properties": {
+        "name": "Robin Hood",
+        "latest_mva": 1.81,
+        "peak_mva": 2.73,
+        "usage_pct": 66.2,
+        "colour": "#a85600",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Robin Hood 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.850591,
+          52.950136
+        ]
+      },
+      "properties": {
+        "name": "Rocester",
+        "latest_mva": 4.08,
+        "peak_mva": 5.15,
+        "usage_pct": 79.2,
+        "colour": "#c93500",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Rocester 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.561352,
+          53.210193
+        ]
+      },
+      "properties": {
+        "name": "Rookery Lane",
+        "latest_mva": 3.08,
+        "peak_mva": 6.1,
+        "usage_pct": 50.5,
+        "colour": "#807e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Rookery Lane 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.109627,
+          53.137956
+        ]
+      },
+      "properties": {
+        "name": "Rufford",
+        "latest_mva": 1.35,
+        "peak_mva": 4.33,
+        "usage_pct": 31.3,
+        "colour": "#4faf00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Rufford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.252074,
+          52.404152
+        ]
+      },
+      "properties": {
+        "name": "Rugby Gateway",
+        "latest_mva": 2.85,
+        "peak_mva": 4.91,
+        "usage_pct": 58.1,
+        "colour": "#946a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Rugby Gateway"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.597193,
+          52.295259
+        ]
+      },
+      "properties": {
+        "name": "Rushden",
+        "latest_mva": 4.68,
+        "peak_mva": 9.22,
+        "usage_pct": 50.8,
+        "colour": "#817d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Rushden 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.400293,
+          53.044549
+        ]
+      },
+      "properties": {
+        "name": "Ruskington",
+        "latest_mva": 2.45,
+        "peak_mva": 4.58,
+        "usage_pct": 53.4,
+        "colour": "#887600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Ruskington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.448276,
+          52.367714
+        ]
+      },
+      "properties": {
+        "name": "Ryton",
+        "latest_mva": 2.65,
+        "peak_mva": 4.49,
+        "usage_pct": 59.1,
+        "colour": "#966800",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Ryton 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.2966,
+          52.9224
+        ]
+      },
+      "properties": {
+        "name": "Sandiacre",
+        "latest_mva": 3.18,
+        "peak_mva": 6.25,
+        "usage_pct": 50.9,
+        "colour": "#817d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sandiacre 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.254693,
+          52.536486
+        ]
+      },
+      "properties": {
+        "name": "Sapcote",
+        "latest_mva": 3.6,
+        "peak_mva": 6.3,
+        "usage_pct": 57.2,
+        "colour": "#916d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sapcote 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.746281,
+          52.041278
+        ]
+      },
+      "properties": {
+        "name": "Secklow Gate",
+        "latest_mva": 3.75,
+        "peak_mva": 6.64,
+        "usage_pct": 56.4,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Secklow Gate 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.565263,
+          52.228252
+        ]
+      },
+      "properties": {
+        "name": "Sharnbrook",
+        "latest_mva": 0.73,
+        "peak_mva": 1.95,
+        "usage_pct": 37.6,
+        "colour": "#5f9f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sharnbrook 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.44237,
+          53.270166
+        ]
+      },
+      "properties": {
+        "name": "Sheepbridge",
+        "latest_mva": 3.6,
+        "peak_mva": 7.04,
+        "usage_pct": 51.1,
+        "colour": "#827c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Sheepbridge 11/6 6kv S/Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.42557,
+          53.248297
+        ]
+      },
+      "properties": {
+        "name": "Sheffield Road",
+        "latest_mva": 2.01,
+        "peak_mva": 2.64,
+        "usage_pct": 76.1,
+        "colour": "#c23c00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Sheffield Road 33 11 6 6kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.794746,
+          52.019054
+        ]
+      },
+      "properties": {
+        "name": "Shenley Wood",
+        "latest_mva": 2.71,
+        "peak_mva": 4.19,
+        "usage_pct": 64.7,
+        "colour": "#a55900",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Shenley Wood 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.284904,
+          52.770202
+        ]
+      },
+      "properties": {
+        "name": "Shepshed",
+        "latest_mva": 3.8,
+        "peak_mva": 7.14,
+        "usage_pct": 53.2,
+        "colour": "#877700",
+        "latest_date": "2026-02-15T00:00:00",
+        "substation_raw": "Shepshed 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.26101,
+          53.070853
+        ]
+      },
+      "properties": {
+        "name": "Sherwood Park",
+        "latest_mva": 2.56,
+        "peak_mva": 2.99,
+        "usage_pct": 85.7,
+        "colour": "#da2400",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Sherwood Park 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.244156,
+          53.196317
+        ]
+      },
+      "properties": {
+        "name": "Shirebrook",
+        "latest_mva": 2.36,
+        "peak_mva": 4.28,
+        "usage_pct": 55.1,
+        "colour": "#8c7200",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Shirebrook 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.875551,
+          52.999622
+        ]
+      },
+      "properties": {
+        "name": "Sibthorpe",
+        "latest_mva": 1.28,
+        "peak_mva": 2.27,
+        "usage_pct": 56.6,
+        "colour": "#906e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sibthorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.031067,
+          52.074748
+        ]
+      },
+      "properties": {
+        "name": "Silverstone",
+        "latest_mva": 3.61,
+        "peak_mva": 5.9,
+        "usage_pct": 61.3,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Silverstone 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.47438,
+          52.887859
+        ]
+      },
+      "properties": {
+        "name": "Sinfin Lane",
+        "latest_mva": 4.72,
+        "peak_mva": 6.77,
+        "usage_pct": 69.7,
+        "colour": "#b14d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sinfin Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.217495,
+          53.138021
+        ]
+      },
+      "properties": {
+        "name": "Skegby Lane",
+        "latest_mva": 5.23,
+        "peak_mva": 7.53,
+        "usage_pct": 69.4,
+        "colour": "#b14d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Skegby Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.404397,
+          52.991554
+        ]
+      },
+      "properties": {
+        "name": "Sleaford 11Kv",
+        "latest_mva": 3.52,
+        "peak_mva": 6.37,
+        "usage_pct": 55.3,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sleaford 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.033102,
+          52.978114
+        ]
+      },
+      "properties": {
+        "name": "Sleaford Road",
+        "latest_mva": 3.35,
+        "peak_mva": 6.26,
+        "usage_pct": 53.6,
+        "colour": "#887600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sleaford Road Boston 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.132427,
+          52.94905
+        ]
+      },
+      "properties": {
+        "name": "Sneinton",
+        "latest_mva": 4.29,
+        "peak_mva": 6.59,
+        "usage_pct": 65.0,
+        "colour": "#a55900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sneinton 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.372769,
+          53.085275
+        ]
+      },
+      "properties": {
+        "name": "Somercotes 11Kv",
+        "latest_mva": 3.72,
+        "peak_mva": 6.65,
+        "usage_pct": 55.9,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Somercotes 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.575984,
+          53.272873
+        ]
+      },
+      "properties": {
+        "name": "South Carlton",
+        "latest_mva": 2.72,
+        "peak_mva": 4.16,
+        "usage_pct": 65.4,
+        "colour": "#a65800",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "South Carlton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.998888,
+          52.696736
+        ]
+      },
+      "properties": {
+        "name": "South Croxton",
+        "latest_mva": 0.6,
+        "peak_mva": 0.92,
+        "usage_pct": 65.2,
+        "colour": "#a65800",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "South Croxton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.390519,
+          52.273194
+        ]
+      },
+      "properties": {
+        "name": "Southam",
+        "latest_mva": 2.46,
+        "peak_mva": 5.31,
+        "usage_pct": 46.4,
+        "colour": "#768800",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Southam 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.941203,
+          53.077643
+        ]
+      },
+      "properties": {
+        "name": "Southwell",
+        "latest_mva": 1.88,
+        "peak_mva": 2.91,
+        "usage_pct": 64.6,
+        "colour": "#a45a00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Southwell 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.154404,
+          52.795896
+        ]
+      },
+      "properties": {
+        "name": "Spalding 11Kv",
+        "latest_mva": 3.45,
+        "peak_mva": 5.83,
+        "usage_pct": 59.1,
+        "colour": "#966800",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Spalding Park Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.104584,
+          53.168661
+        ]
+      },
+      "properties": {
+        "name": "Spilsby",
+        "latest_mva": 0.99,
+        "peak_mva": 2.67,
+        "usage_pct": 37.0,
+        "colour": "#5ea000",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Spilsby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.398321,
+          52.906816
+        ]
+      },
+      "properties": {
+        "name": "Spondon 11Kv",
+        "latest_mva": 8.2,
+        "peak_mva": 13.52,
+        "usage_pct": 60.7,
+        "colour": "#9a6400",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Spondon 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.143021,
+          52.95747
+        ]
+      },
+      "properties": {
+        "name": "St Anns",
+        "latest_mva": 5.36,
+        "peak_mva": 7.22,
+        "usage_pct": 74.2,
+        "colour": "#bd4100",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "St Anns 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.471716,
+          52.651724
+        ]
+      },
+      "properties": {
+        "name": "Stamford 11Kv",
+        "latest_mva": 4.81,
+        "peak_mva": 8.74,
+        "usage_pct": 55.0,
+        "colour": "#8c7200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Stamford 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.63215,
+          52.804149
+        ]
+      },
+      "properties": {
+        "name": "Station Street",
+        "latest_mva": 2.03,
+        "peak_mva": 4.14,
+        "usage_pct": 49.1,
+        "colour": "#7d8100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Station Street 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.385029,
+          53.267259
+        ]
+      },
+      "properties": {
+        "name": "Staveley 11Kv",
+        "latest_mva": 2.69,
+        "peak_mva": 4.77,
+        "usage_pct": 56.4,
+        "colour": "#8f6f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Staveley 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.01954,
+          53.088904
+        ]
+      },
+      "properties": {
+        "name": "Stickney",
+        "latest_mva": 2.24,
+        "peak_mva": 3.82,
+        "usage_pct": 58.5,
+        "colour": "#956900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Stickney 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.231454,
+          53.1239
+        ]
+      },
+      "properties": {
+        "name": "Sutton Junction",
+        "latest_mva": 3.0,
+        "peak_mva": 4.75,
+        "usage_pct": 63.2,
+        "colour": "#a15d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Sutton Junction 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.712857,
+          53.167392
+        ]
+      },
+      "properties": {
+        "name": "Swinderby",
+        "latest_mva": 2.18,
+        "peak_mva": 4.1,
+        "usage_pct": 53.1,
+        "colour": "#877700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Swinderby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.061059,
+          52.701272
+        ]
+      },
+      "properties": {
+        "name": "Syston",
+        "latest_mva": 2.99,
+        "peak_mva": 5.29,
+        "usage_pct": 56.5,
+        "colour": "#906e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Syston 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.154259,
+          52.955995
+        ]
+      },
+      "properties": {
+        "name": "Talbot Street",
+        "latest_mva": 0.0,
+        "peak_mva": 0.0,
+        "usage_pct": 0,
+        "colour": "#00ff00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Talbot St 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.656855,
+          52.608653
+        ]
+      },
+      "properties": {
+        "name": "Tamworth Grid 11Kv",
+        "latest_mva": 6.14,
+        "peak_mva": 10.47,
+        "usage_pct": 58.7,
+        "colour": "#956900",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Tamworth Grid 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.796016,
+          52.000527
+        ]
+      },
+      "properties": {
+        "name": "Tattenhoe",
+        "latest_mva": 2.85,
+        "peak_mva": 4.28,
+        "usage_pct": 66.7,
+        "colour": "#aa5400",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Tattenhoe Primary"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.223987,
+          53.086522
+        ]
+      },
+      "properties": {
+        "name": "Tattershall",
+        "latest_mva": 3.61,
+        "peak_mva": 5.38,
+        "usage_pct": 67.1,
+        "colour": "#ab5300",
+        "latest_date": "2026-02-15T00:00:00",
+        "substation_raw": "Tattershall 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.291657,
+          53.148769
+        ]
+      },
+      "properties": {
+        "name": "Teversal",
+        "latest_mva": 2.31,
+        "peak_mva": 3.94,
+        "usage_pct": 58.7,
+        "colour": "#956900",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Teversal 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.240977,
+          52.077815
+        ]
+      },
+      "properties": {
+        "name": "Thenford",
+        "latest_mva": 1.61,
+        "peak_mva": 2.93,
+        "usage_pct": 55.0,
+        "colour": "#8c7200",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Thenford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.040794,
+          53.198773
+        ]
+      },
+      "properties": {
+        "name": "Thoresby",
+        "latest_mva": 1.46,
+        "peak_mva": 2.22,
+        "usage_pct": 66.0,
+        "colour": "#a85600",
+        "latest_date": "2026-02-15T00:00:00",
+        "substation_raw": "Thoresby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.094097,
+          52.664463
+        ]
+      },
+      "properties": {
+        "name": "Thurmaston",
+        "latest_mva": 4.16,
+        "peak_mva": 7.44,
+        "usage_pct": 55.9,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Thurmaston 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.052492,
+          52.634848
+        ]
+      },
+      "properties": {
+        "name": "Thurnby",
+        "latest_mva": 4.15,
+        "peak_mva": 7.21,
+        "usage_pct": 57.5,
+        "colour": "#926c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Thurnby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.543094,
+          52.637771
+        ]
+      },
+      "properties": {
+        "name": "Tinwell Road",
+        "latest_mva": 1.91,
+        "peak_mva": 3.27,
+        "usage_pct": 58.4,
+        "colour": "#946a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Tinwell Road Ketton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.571559,
+          52.39943
+        ]
+      },
+      "properties": {
+        "name": "Torrington Avenue",
+        "latest_mva": 3.42,
+        "peak_mva": 6.14,
+        "usage_pct": 55.6,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Torrington Avenue 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.264111,
+          52.916803
+        ]
+      },
+      "properties": {
+        "name": "Toton 11Kv",
+        "latest_mva": 2.39,
+        "peak_mva": 4.3,
+        "usage_pct": 55.5,
+        "colour": "#8d7100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Toton 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.611082,
+          52.265235
+        ]
+      },
+      "properties": {
+        "name": "Tournament Fields",
+        "latest_mva": 0.99,
+        "peak_mva": 1.58,
+        "usage_pct": 62.6,
+        "colour": "#9f5f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Tournament Fields 33/11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.979666,
+          52.124511
+        ]
+      },
+      "properties": {
+        "name": "Towcester",
+        "latest_mva": 3.84,
+        "peak_mva": 5.11,
+        "usage_pct": 75.1,
+        "colour": "#bf3f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Towcester 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.56439,
+          52.850252
+        ]
+      },
+      "properties": {
+        "name": "Trent Alloys",
+        "latest_mva": 1.87,
+        "peak_mva": 3.41,
+        "usage_pct": 54.8,
+        "colour": "#8b7300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Trent Alloys 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.3454,
+          52.8502
+        ]
+      },
+      "properties": {
+        "name": "Trent Lane",
+        "latest_mva": 3.95,
+        "peak_mva": 4.95,
+        "usage_pct": 79.8,
+        "colour": "#cb3300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Trent Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.264186,
+          53.325994
+        ]
+      },
+      "properties": {
+        "name": "Trusthorpe",
+        "latest_mva": 1.29,
+        "peak_mva": 2.38,
+        "usage_pct": 54.4,
+        "colour": "#8a7400",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Trusthorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.364618,
+          52.758451
+        ]
+      },
+      "properties": {
+        "name": "Tunnel Bank",
+        "latest_mva": 2.54,
+        "peak_mva": 3.65,
+        "usage_pct": 69.7,
+        "colour": "#b14d00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Tunnel Bank Bourne 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.902219,
+          53.234469
+        ]
+      },
+      "properties": {
+        "name": "Tuxford",
+        "latest_mva": 4.92,
+        "peak_mva": 6.97,
+        "usage_pct": 70.5,
+        "colour": "#b34b00",
+        "latest_date": "2026-02-18T00:00:00",
+        "substation_raw": "Tuxford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.265514,
+          52.369318
+        ]
+      },
+      "properties": {
+        "name": "Union Street",
+        "latest_mva": 4.94,
+        "peak_mva": 7.99,
+        "usage_pct": 61.9,
+        "colour": "#9d6100",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Union Street 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.564553,
+          52.384058
+        ]
+      },
+      "properties": {
+        "name": "University Of Warwick",
+        "latest_mva": 6.03,
+        "peak_mva": 8.69,
+        "usage_pct": 69.4,
+        "colour": "#b04e00",
+        "latest_date": "2026-01-29T00:00:00",
+        "substation_raw": "University Of Warwick 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.718992,
+          52.595472
+        ]
+      },
+      "properties": {
+        "name": "Uppingham",
+        "latest_mva": 2.07,
+        "peak_mva": 2.96,
+        "usage_pct": 70.0,
+        "colour": "#b24c00",
+        "latest_date": "2026-01-23T00:00:00",
+        "substation_raw": "Uppingham 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.718566,
+          51.997849
+        ]
+      },
+      "properties": {
+        "name": "Victoria Road",
+        "latest_mva": 4.46,
+        "peak_mva": 6.92,
+        "usage_pct": 64.5,
+        "colour": "#a45a00",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Victoria Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.535747,
+          53.17501
+        ]
+      },
+      "properties": {
+        "name": "Waddington",
+        "latest_mva": 3.04,
+        "peak_mva": 4.96,
+        "usage_pct": 61.2,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Waddington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.446307,
+          52.425368
+        ]
+      },
+      "properties": {
+        "name": "Walsgrave",
+        "latest_mva": 2.91,
+        "peak_mva": 6.06,
+        "usage_pct": 47.9,
+        "colour": "#7a8400",
+        "latest_date": "2026-01-23T00:00:00",
+        "substation_raw": "Walsgrave 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.466114,
+          53.216566
+        ]
+      },
+      "properties": {
+        "name": "Walton",
+        "latest_mva": 1.54,
+        "peak_mva": 2.55,
+        "usage_pct": 60.3,
+        "colour": "#996500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Walton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.13413,
+          52.813507
+        ]
+      },
+      "properties": {
+        "name": "Wardentree Park",
+        "latest_mva": 4.38,
+        "peak_mva": 5.96,
+        "usage_pct": 73.4,
+        "colour": "#bb4300",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Wardentree Park 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.140346,
+          53.216585
+        ]
+      },
+      "properties": {
+        "name": "Warsop",
+        "latest_mva": 0.58,
+        "peak_mva": 1.77,
+        "usage_pct": 32.7,
+        "colour": "#53ab00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Warsop 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.30691,
+          53.142939
+        ]
+      },
+      "properties": {
+        "name": "Warth Lane",
+        "latest_mva": 3.41,
+        "peak_mva": 6.56,
+        "usage_pct": 51.9,
+        "colour": "#847a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Warth Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.250182,
+          53.007689
+        ]
+      },
+      "properties": {
+        "name": "Watnall",
+        "latest_mva": 2.27,
+        "peak_mva": 3.96,
+        "usage_pct": 57.3,
+        "colour": "#926c00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Watnall 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.688084,
+          52.024082
+        ]
+      },
+      "properties": {
+        "name": "Wavendon Gate",
+        "latest_mva": 5.13,
+        "peak_mva": 7.43,
+        "usage_pct": 69.0,
+        "colour": "#af4f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wavendon Gate 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.080986,
+          52.235004
+        ]
+      },
+      "properties": {
+        "name": "Weedon",
+        "latest_mva": 3.91,
+        "peak_mva": 5.75,
+        "usage_pct": 68.0,
+        "colour": "#ad5100",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Weedon 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.851377,
+          52.25199
+        ]
+      },
+      "properties": {
+        "name": "Wellingborough Road",
+        "latest_mva": 3.0,
+        "peak_mva": 5.35,
+        "usage_pct": 56.0,
+        "colour": "#8e7000",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wellingborough Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -3.247432,
+          50.991734
+        ]
+      },
+      "properties": {
+        "name": "Wellington Street",
+        "latest_mva": 2.69,
+        "peak_mva": 4.14,
+        "usage_pct": 65.0,
+        "colour": "#a55900",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wellington Primary"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.129352,
+          52.305406
+        ]
+      },
+      "properties": {
+        "name": "Welton",
+        "latest_mva": 1.81,
+        "peak_mva": 3.05,
+        "usage_pct": 59.3,
+        "colour": "#976700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Welton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.432342,
+          53.118052
+        ]
+      },
+      "properties": {
+        "name": "Wessington",
+        "latest_mva": 3.34,
+        "peak_mva": 5.45,
+        "usage_pct": 61.3,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wessington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.139701,
+          52.925227
+        ]
+      },
+      "properties": {
+        "name": "West Bridgford",
+        "latest_mva": 5.84,
+        "peak_mva": 10.12,
+        "usage_pct": 57.7,
+        "colour": "#936b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "West Bridgford 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.355987,
+          52.671591
+        ]
+      },
+      "properties": {
+        "name": "West Deeping",
+        "latest_mva": 1.65,
+        "peak_mva": 2.53,
+        "usage_pct": 65.4,
+        "colour": "#a65800",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "West Deeping 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.045496,
+          52.354845
+        ]
+      },
+      "properties": {
+        "name": "West Haddon",
+        "latest_mva": 0.43,
+        "peak_mva": 1.11,
+        "usage_pct": 39.1,
+        "colour": "#639b00",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "West Haddon 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.738496,
+          52.995325
+        ]
+      },
+      "properties": {
+        "name": "Westborough",
+        "latest_mva": 2.18,
+        "peak_mva": 4.41,
+        "usage_pct": 49.4,
+        "colour": "#7d8100",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Westborough 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.316489,
+          53.308945
+        ]
+      },
+      "properties": {
+        "name": "Westhorpe",
+        "latest_mva": 1.27,
+        "peak_mva": 2.43,
+        "usage_pct": 52.3,
+        "colour": "#857900",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Westhorpe 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.314844,
+          53.056855
+        ]
+      },
+      "properties": {
+        "name": "Westwood",
+        "latest_mva": 2.34,
+        "peak_mva": 4.36,
+        "usage_pct": 53.6,
+        "colour": "#887600",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Westwood 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.051899,
+          52.69783
+        ]
+      },
+      "properties": {
+        "name": "Whaplode Drove",
+        "latest_mva": 2.13,
+        "peak_mva": 3.4,
+        "usage_pct": 62.6,
+        "colour": "#9f5f00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Whaplode Drove 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.18467,
+          52.567903
+        ]
+      },
+      "properties": {
+        "name": "Whetstone",
+        "latest_mva": 3.83,
+        "peak_mva": 7.38,
+        "usage_pct": 51.9,
+        "colour": "#847a00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Whetstone 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.483092,
+          52.39344
+        ]
+      },
+      "properties": {
+        "name": "Whitley 11Kv",
+        "latest_mva": 4.26,
+        "peak_mva": 6.79,
+        "usage_pct": 62.7,
+        "colour": "#9f5f00",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Whitley 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.514886,
+          52.526672
+        ]
+      },
+      "properties": {
+        "name": "Whittleford",
+        "latest_mva": 4.38,
+        "peak_mva": 7.6,
+        "usage_pct": 57.7,
+        "colour": "#936b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Whittleford 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.904646,
+          52.048098
+        ]
+      },
+      "properties": {
+        "name": "Wicken",
+        "latest_mva": 1.27,
+        "peak_mva": 2.79,
+        "usage_pct": 45.4,
+        "colour": "#738b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wicken 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.10198,
+          52.58498
+        ]
+      },
+      "properties": {
+        "name": "Wigston Magna",
+        "latest_mva": 7.54,
+        "peak_mva": 12.36,
+        "usage_pct": 61.0,
+        "colour": "#9b6300",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wigston Magna 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.49982,
+          52.733007
+        ]
+      },
+      "properties": {
+        "name": "Willesley",
+        "latest_mva": 3.37,
+        "peak_mva": 5.68,
+        "usage_pct": 59.4,
+        "colour": "#976700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Willesley 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.071244,
+          52.825825
+        ]
+      },
+      "properties": {
+        "name": "Willoughby 11Kv",
+        "latest_mva": 2.19,
+        "peak_mva": 3.66,
+        "usage_pct": 59.7,
+        "colour": "#986600",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Willoughby 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.419788,
+          53.207091
+        ]
+      },
+      "properties": {
+        "name": "Wingerworth",
+        "latest_mva": 3.21,
+        "peak_mva": 5.65,
+        "usage_pct": 56.8,
+        "colour": "#906e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wingerworth 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.883872,
+          51.951806
+        ]
+      },
+      "properties": {
+        "name": "Winslow",
+        "latest_mva": 1.9,
+        "peak_mva": 3.13,
+        "usage_pct": 60.8,
+        "colour": "#9a6400",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Winslow 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.532806,
+          52.283444
+        ]
+      },
+      "properties": {
+        "name": "Wise Street",
+        "latest_mva": 5.64,
+        "peak_mva": 9.0,
+        "usage_pct": 62.7,
+        "colour": "#9f5f00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wise Street 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.43935,
+          52.611609
+        ]
+      },
+      "properties": {
+        "name": "Wittering",
+        "latest_mva": 2.85,
+        "peak_mva": 4.53,
+        "usage_pct": 63.0,
+        "colour": "#a05e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wittering 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.183666,
+          52.955625
+        ]
+      },
+      "properties": {
+        "name": "Wollaton Road",
+        "latest_mva": 8.2,
+        "peak_mva": 12.17,
+        "usage_pct": 67.4,
+        "colour": "#ab5300",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Wollaton Road 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.45788,
+          52.552442
+        ]
+      },
+      "properties": {
+        "name": "Wood Lane",
+        "latest_mva": 1.54,
+        "peak_mva": 2.14,
+        "usage_pct": 72.1,
+        "colour": "#b74700",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Wood Lane 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.834045,
+          53.297987
+        ]
+      },
+      "properties": {
+        "name": "Woodbeck",
+        "latest_mva": 2.22,
+        "peak_mva": 3.43,
+        "usage_pct": 64.7,
+        "colour": "#a55900",
+        "latest_date": "2026-02-17T00:00:00",
+        "substation_raw": "Woodbeck 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.207818,
+          52.17378
+        ]
+      },
+      "properties": {
+        "name": "Woodford Halse",
+        "latest_mva": 1.51,
+        "peak_mva": 3.17,
+        "usage_pct": 47.6,
+        "colour": "#798500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Woodford Halse 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.240344,
+          53.141983
+        ]
+      },
+      "properties": {
+        "name": "Woodhall Spa",
+        "latest_mva": 2.94,
+        "peak_mva": 5.47,
+        "usage_pct": 53.8,
+        "colour": "#897500",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Woodhall Spa 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.531786,
+          52.773753
+        ]
+      },
+      "properties": {
+        "name": "Woodville",
+        "latest_mva": 3.07,
+        "peak_mva": 5.57,
+        "usage_pct": 55.2,
+        "colour": "#8c7200",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Woodville 33/11kv"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.874245,
+          52.205647
+        ]
+      },
+      "properties": {
+        "name": "Wootton",
+        "latest_mva": 3.94,
+        "peak_mva": 6.44,
+        "usage_pct": 61.2,
+        "colour": "#9c6200",
+        "latest_date": "2026-02-19T00:00:00",
+        "substation_raw": "Wootton 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.138254,
+          53.314811
+        ]
+      },
+      "properties": {
+        "name": "Worksop West",
+        "latest_mva": 2.68,
+        "peak_mva": 4.62,
+        "usage_pct": 58.0,
+        "colour": "#936b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Worksop West 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.379367,
+          52.782627
+        ]
+      },
+      "properties": {
+        "name": "Worthington",
+        "latest_mva": 3.72,
+        "peak_mva": 7.14,
+        "usage_pct": 52.1,
+        "colour": "#847a00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Worthington 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -0.307525,
+          53.286634
+        ]
+      },
+      "properties": {
+        "name": "Wragby",
+        "latest_mva": 1.29,
+        "peak_mva": 2.28,
+        "usage_pct": 56.5,
+        "colour": "#906e00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wragby 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0.120006,
+          53.041331
+        ]
+      },
+      "properties": {
+        "name": "Wrangle",
+        "latest_mva": 0.0,
+        "peak_mva": 0.03,
+        "usage_pct": 2.9,
+        "colour": "#07f700",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Wrangle 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.704447,
+          52.75828
+        ]
+      },
+      "properties": {
+        "name": "Barton Under Needwood",
+        "latest_mva": 2.26,
+        "peak_mva": 3.9,
+        "usage_pct": 58.0,
+        "colour": "#936b00",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Barton Under Needwood 33 11kv S Stn"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.405406,
+          53.17412
+        ]
+      },
+      "properties": {
+        "name": "Biwater",
+        "latest_mva": 1.7,
+        "peak_mva": 3.66,
+        "usage_pct": 46.3,
+        "colour": "#768800",
+        "latest_date": "2026-02-20T00:00:00",
+        "substation_raw": "Biwater 33 11kv S Stn"
+      }
+    }
+  ]
+}
