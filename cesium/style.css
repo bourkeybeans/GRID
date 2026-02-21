@@ -5,3 +5,36 @@ html, body, #cesiumContainer {
     padding: 0;
     overflow: hidden;
 }
+
+.hint {
+    position: absolute;
+    left: 12px;
+    bottom: 12px;
+    z-index: 10;
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    background: rgba(20, 20, 20, 0.75);
+    color: #fff;
+}
+
+.hint code {
+    color: #9ce28f;
+}
+
+.hud {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 10;
+    min-width: 280px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    line-height: 1.45;
+    background: rgba(12, 25, 34, 0.8);
+    color: #dff6ff;
+    border: 1px solid rgba(104, 209, 255, 0.35);
+}
