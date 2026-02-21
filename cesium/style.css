@@ -382,6 +382,17 @@ html, body, #cesiumContainer {
 .info-row .k { color: var(--text-dim); }
 .info-row .v { color: var(--text-hi); font-weight: 600; }
 
+.dc-impact {
+    margin-top: 8px;
+    padding: 6px 8px;
+    border-radius: 5px;
+    background: var(--orange-bg);
+    border: 1px solid rgba(251,140,0,0.25);
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 600;
+}
+
 .usage-bar {
     margin-top: 8px; height: 5px; border-radius: 3px;
     background: rgba(255,255,255,0.06); overflow: hidden;

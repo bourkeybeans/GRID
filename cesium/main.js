@@ -69,6 +69,20 @@ function usageToHex(pct) {
 }
 
 // ══════════════════════════════════════════════════════════════════
+//  GEO HELPERS
+// ══════════════════════════════════════════════════════════════════
+const DEG2RAD = Math.PI / 180;
+const EARTH_R = 6371;
+
+function haversineKm(lat1, lng1, lat2, lng2) {
+    const dLat = (lat2 - lat1) * DEG2RAD;
+    const dLng = (lng2 - lng1) * DEG2RAD;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(lat1 * DEG2RAD) * Math.cos(lat2 * DEG2RAD) * Math.sin(dLng / 2) ** 2;
+    return EARTH_R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+// ══════════════════════════════════════════════════════════════════
 //  STATE
 // ══════════════════════════════════════════════════════════════════
 let tsData   = null;
@@ -78,10 +92,93 @@ const heatEntities = [];
 const HEATMAP_RADIUS = 1500;
 const GLOW_RADIUS    = 3000;
 
-// Data centres
 const dataCentres = [];
 let   placingDC   = false;
 let   dcCounter   = 1;
+
+// DC impact: extra MVA added to each substation index, summed across all DCs
+// dcImpactPerSub[substationIdx] = additional MVA from all placed DCs
+let dcImpactPerSub = [];
+
+const DC_IMPACT_RADIUS_KM = 25;
+
+// ══════════════════════════════════════════════════════════════════
+//  DC IMPACT COMPUTATION
+// ══════════════════════════════════════════════════════════════════
+function recomputeDCImpact() {
+    if (!tsData) return;
+    dcImpactPerSub = new Array(tsData.substations.length).fill(0);
+
+    for (const dc of dataCentres) {
+        const totalMVA = dc.capacity * dc.pue;
+        const distances = [];
+        let sumInvDist = 0;
+
+        for (let i = 0; i < tsData.substations.length; i++) {
+            const sub = tsData.substations[i];
+            const km = haversineKm(dc.lat, dc.lon, sub.lat, sub.lng);
+            if (km <= DC_IMPACT_RADIUS_KM && km > 0.01) {
+                const invD = 1 / km;
+                distances.push({ idx: i, invD });
+                sumInvDist += invD;
+            }
+        }
+
+        if (sumInvDist === 0) continue;
+
+        for (const { idx, invD } of distances) {
+            const share = invD / sumInvDist;
+            dcImpactPerSub[idx] += totalMVA * share;
+        }
+    }
+}
+
+function getDCViability(dc) {
+    if (!tsData) return { status: "UNKNOWN", headroom: 0, peakWithDC: 0, worstPct: 0 };
+
+    const totalMVA = dc.capacity * dc.pue;
+    const nearby = [];
+    let sumInvDist = 0;
+
+    for (let i = 0; i < tsData.substations.length; i++) {
+        const sub = tsData.substations[i];
+        const km = haversineKm(dc.lat, dc.lon, sub.lat, sub.lng);
+        if (km <= DC_IMPACT_RADIUS_KM && km > 0.01) {
+            const invD = 1 / km;
+            nearby.push({ idx: i, invD, km });
+            sumInvDist += invD;
+        }
+    }
+
+    if (nearby.length === 0) return { status: "NO GRID", headroom: 0, peakWithDC: 0, worstPct: 0, nearby: 0 };
+
+    let worstPct = 0;
+    let totalHeadroom = 0;
+
+    for (const n of nearby) {
+        const sub = tsData.substations[n.idx];
+        if (sub.peak_mva <= 0) continue;
+        const share = (n.invD / sumInvDist) * totalMVA;
+        const currentMVA = sub.values[tsIndex] ?? 0;
+        const withDC = currentMVA + share;
+        const pct = withDC / sub.peak_mva;
+        if (pct > worstPct) worstPct = pct;
+        totalHeadroom += Math.max(0, sub.peak_mva - currentMVA);
+    }
+
+    let status;
+    if (worstPct > 1.2) status = "OVERLOADED";
+    else if (worstPct > 1.0) status = "STRESSED";
+    else if (worstPct > 0.85) status = "TIGHT";
+    else status = "VIABLE";
+
+    return {
+        status,
+        headroom: totalHeadroom,
+        worstPct: Math.round(worstPct * 100),
+        nearby: nearby.length,
+    };
+}
 
 // ══════════════════════════════════════════════════════════════════
 //  LOAD TIME-SERIES
@@ -90,6 +187,8 @@ async function loadTimeseries() {
     const resp = await fetch("grid_timeseries.json");
     if (!resp.ok) throw new Error("grid_timeseries.json not found");
     tsData = await resp.json();
+
+    dcImpactPerSub = new Array(tsData.substations.length).fill(0);
 
     const start = Cesium.JulianDate.fromIso8601(tsData.timestamps[0]);
     const end   = Cesium.JulianDate.fromIso8601(tsData.timestamps[tsData.timestamps.length - 1]);
@@ -155,7 +254,9 @@ function getUsageColor(idx, alpha) {
     if (!tsData) return Cesium.Color.TRANSPARENT;
     const sub = tsData.substations[idx];
     if (!sub || sub.peak_mva <= 0) return Cesium.Color.TRANSPARENT;
-    return usageToCesiumColor((sub.values[tsIndex] ?? 0) / sub.peak_mva, alpha);
+    const baseMVA = sub.values[tsIndex] ?? 0;
+    const totalMVA = baseMVA + (dcImpactPerSub[idx] || 0);
+    return usageToCesiumColor(totalMVA / sub.peak_mva, alpha);
 }
 
 // ══════════════════════════════════════════════════════════════════
@@ -183,15 +284,16 @@ function updateTimeDisplay() {
     const el = document.getElementById("current-time");
     if (el) el.textContent = ts ? ts.slice(11, 16) : "--:--";
     updateStatsPanel();
-    updateGridStatus();
+    if (dataCentres.length > 0) updateDCFeed();
 }
 
 function updateStatsPanel() {
     if (!tsData) return;
     let totalPct = 0, maxMVA = 0, count = 0;
-    for (const sub of tsData.substations) {
+    for (let i = 0; i < tsData.substations.length; i++) {
+        const sub = tsData.substations[i];
         if (sub.peak_mva <= 0) continue;
-        const val = sub.values[tsIndex] ?? 0;
+        const val = (sub.values[tsIndex] ?? 0) + (dcImpactPerSub[i] || 0);
         totalPct += val / sub.peak_mva;
         if (val > maxMVA) maxMVA = val;
         count++;
@@ -202,28 +304,6 @@ function updateStatsPanel() {
     el("st-peak", maxMVA.toFixed(1));
 }
 
-function updateGridStatus() {
-    if (!tsData) return;
-    let maxPct = 0;
-    for (const sub of tsData.substations) {
-        if (sub.peak_mva <= 0) continue;
-        const pct = (sub.values[tsIndex] ?? 0) / sub.peak_mva;
-        if (pct > maxPct) maxPct = pct;
-    }
-    const badge = document.getElementById("grid-status");
-    if (!badge) return;
-    if (maxPct > 0.95) {
-        badge.textContent = "GRID: CRITICAL";
-        badge.className = "topbar-badge crit";
-    } else if (maxPct > 0.8) {
-        badge.textContent = "GRID: WARNING";
-        badge.className = "topbar-badge warn";
-    } else {
-        badge.textContent = "GRID: NORMAL";
-        badge.className = "topbar-badge ok";
-    }
-}
-
 // ══════════════════════════════════════════════════════════════════
 //  CLICK: INFO PANEL OR DATA CENTRE PLACEMENT
 // ══════════════════════════════════════════════════════════════════
@@ -231,7 +311,6 @@ const infoPanel = document.getElementById("info");
 const handler   = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
 
 handler.setInputAction((click) => {
-    // If placing data centre
     if (placingDC) {
         const pos = getGroundPosition(click.position);
         if (!Cesium.defined(pos)) return;
@@ -243,7 +322,6 @@ handler.setInputAction((click) => {
         return;
     }
 
-    // Check if clicked on a heatmap entity
     const picked = viewer.scene.pick(click.position);
     if (Cesium.defined(picked) && picked.id && picked.id.properties) {
         const props = picked.id.properties;
@@ -258,16 +336,33 @@ handler.setInputAction((click) => {
 function showSubstationInfo(idx) {
     if (!tsData || !infoPanel) return;
     const sub = tsData.substations[idx];
-    const val = sub.values[tsIndex] ?? 0;
-    const pct = sub.peak_mva > 0 ? val / sub.peak_mva : 0;
+    const baseMVA = sub.values[tsIndex] ?? 0;
+    const dcExtra = dcImpactPerSub[idx] || 0;
+    const totalMVA = baseMVA + dcExtra;
+    const pct = sub.peak_mva > 0 ? totalMVA / sub.peak_mva : 0;
+
     infoPanel.style.display = "block";
-    document.getElementById("info-name").textContent  = sub.name;
-    document.getElementById("info-mva").textContent   = val.toFixed(2) + " MVA";
-    document.getElementById("info-peak").textContent  = sub.peak_mva.toFixed(2) + " MVA";
+    document.getElementById("info-name").textContent = sub.name;
+    document.getElementById("info-mva").textContent  = totalMVA.toFixed(2) + " MVA";
+    document.getElementById("info-peak").textContent = sub.peak_mva.toFixed(2) + " MVA";
     document.getElementById("info-usage").textContent = (pct * 100).toFixed(1) + "%";
     document.getElementById("info-date").textContent  = (tsData.timestamps[tsIndex] || "").replace("T", " ").slice(0, 16);
+
+    const dcEl = document.getElementById("info-dc-impact");
+    if (dcEl) {
+        if (dcExtra > 0.01) {
+            dcEl.textContent = `+${dcExtra.toFixed(2)} MVA from data centres`;
+            dcEl.style.display = "block";
+        } else {
+            dcEl.style.display = "none";
+        }
+    }
+
     const bar = document.getElementById("info-bar");
-    if (bar) { bar.style.width = Math.min(pct * 100, 100) + "%"; bar.style.background = usageToHex(pct); }
+    if (bar) {
+        bar.style.width = Math.min(pct * 100, 100) + "%";
+        bar.style.background = usageToHex(pct);
+    }
 }
 
 function getGroundPosition(sp) {
@@ -286,12 +381,12 @@ function getGroundPosition(sp) {
 //  DATA CENTRE PLACEMENT
 // ══════════════════════════════════════════════════════════════════
 const DC_SIZES = {
-    5:   { w: 30,  d: 20,  h: 15,  label: "Edge" },
-    15:  { w: 50,  d: 35,  h: 25,  label: "Small" },
-    50:  { w: 80,  d: 60,  h: 40,  label: "Medium" },
-    100: { w: 120, d: 80,  h: 55,  label: "Large" },
-    250: { w: 180, d: 120, h: 70,  label: "Hyperscale" },
-    500: { w: 260, d: 180, h: 85,  label: "Mega Campus" },
+    5:   { w: 150,  d: 100,  h: 80,   label: "Edge" },
+    15:  { w: 250,  d: 180,  h: 120,  label: "Small" },
+    50:  { w: 400,  d: 300,  h: 200,  label: "Medium" },
+    100: { w: 600,  d: 400,  h: 300,  label: "Large" },
+    250: { w: 900,  d: 600,  h: 400,  label: "Hyperscale" },
+    500: { w: 1300, d: 900,  h: 500,  label: "Mega Campus" },
 };
 
 function placeDataCentre(lon, lat, groundH) {
@@ -310,10 +405,11 @@ function placeDataCentre(lon, lat, groundH) {
     dataCentres.push(dc);
     dcCounter++;
 
-    // Auto-increment name
     nameEl.value = `DC-${String(dcCounter).padStart(3, "0")}`;
 
-    // 3D entity: main building
+    // Recompute grid impact
+    recomputeDCImpact();
+
     const colour = capacity >= 250
         ? Cesium.Color.fromCssColorString("#e53935").withAlpha(0.85)
         : capacity >= 100
@@ -342,7 +438,6 @@ function placeDataCentre(lon, lat, groundH) {
         },
     });
 
-    // Ground footprint ring
     viewer.entities.add({
         position: Cesium.Cartesian3.fromDegrees(lon, lat),
         ellipse: {
@@ -357,10 +452,14 @@ function placeDataCentre(lon, lat, groundH) {
 
     placingDC = false;
     document.getElementById("btn-place").classList.remove("active");
-    document.getElementById("place-hint").textContent = `${name} placed at ${lat.toFixed(4)}, ${lon.toFixed(4)}`;
     document.body.style.cursor = "default";
 
     updateDCFeed();
+    updateStatsPanel();
+
+    const viability = getDCViability(dc);
+    document.getElementById("place-hint").textContent =
+        `${name} → ${viability.status} (${viability.nearby} substations, worst ${viability.worstPct}%)`;
 }
 
 function updateDCFeed() {
@@ -380,22 +479,30 @@ function updateDCFeed() {
     let rows = "";
     for (const dc of dataCentres) {
         totalMW += dc.capacity;
-        const loadPct = (60 + Math.random() * 30).toFixed(0);
-        let badge;
-        if (dc.capacity >= 250)     badge = '<span class="badge high">HIGH</span>';
-        else if (dc.capacity >= 100) badge = '<span class="badge medium">MED</span>';
-        else                         badge = '<span class="badge low">LOW</span>';
-        rows += `<tr><td>${dc.name}</td><td>${dc.capacity}</td><td>${loadPct}%</td><td>${badge}</td></tr>`;
+        const v = getDCViability(dc);
+        let badgeClass, badgeText;
+        if (v.status === "OVERLOADED")    { badgeClass = "high";   badgeText = "OVERLOAD"; }
+        else if (v.status === "STRESSED") { badgeClass = "high";   badgeText = "STRESSED"; }
+        else if (v.status === "TIGHT")    { badgeClass = "medium"; badgeText = "TIGHT"; }
+        else if (v.status === "NO GRID")  { badgeClass = "medium"; badgeText = "NO GRID"; }
+        else                              { badgeClass = "low";    badgeText = "VIABLE"; }
+        rows += `<tr>
+            <td>${dc.name}</td>
+            <td>${dc.capacity}</td>
+            <td>${v.worstPct}%</td>
+            <td><span class="badge ${badgeClass}">${badgeText}</span></td>
+        </tr>`;
     }
     tbody.innerHTML = rows;
     if (countEl) countEl.textContent = dataCentres.length;
-    if (summEl)  summEl.textContent  = `Total demand: ${totalMW} MW · PUE-adjusted: ${(totalMW * 1.3).toFixed(0)} MW`;
+    const avgPUE = dataCentres.reduce((s, d) => s + d.pue, 0) / dataCentres.length;
+    if (summEl) summEl.textContent =
+        `Total: ${totalMW} MW · PUE-adj: ${(totalMW * avgPUE).toFixed(0)} MW · Headroom: ${getDCViability(dataCentres[0]).headroom.toFixed(0)} MVA`;
 }
 
 // ══════════════════════════════════════════════════════════════════
 //  UI WIRING
 // ══════════════════════════════════════════════════════════════════
-// Place button toggle
 document.getElementById("btn-place")?.addEventListener("click", () => {
     placingDC = !placingDC;
     const btn = document.getElementById("btn-place");
@@ -406,22 +513,21 @@ document.getElementById("btn-place")?.addEventListener("click", () => {
     document.body.style.cursor = placingDC ? "crosshair" : "default";
 });
 
-// Clear all
 document.getElementById("btn-clear-dc")?.addEventListener("click", () => {
     dataCentres.length = 0;
     dcCounter = 1;
     document.getElementById("dc-name").value = "DC-001";
-    // Remove DC entities (keep substations which are first N*3 entities)
+    dcImpactPerSub = new Array(tsData?.substations.length ?? 0).fill(0);
     const keepCount = (tsData?.substations.length ?? 0) * 3;
     const all = viewer.entities.values.slice();
     for (let i = keepCount; i < all.length; i++) {
         viewer.entities.remove(all[i]);
     }
     updateDCFeed();
-    document.getElementById("place-hint").textContent = "All data centres cleared.";
+    updateStatsPanel();
+    document.getElementById("place-hint").textContent = "All data centres cleared. Grid impact reset.";
 });
 
-// Search
 document.getElementById("search")?.addEventListener("input", (e) => {
     const q = e.target.value.toLowerCase();
     for (const ent of heatEntities) {
@@ -429,7 +535,6 @@ document.getElementById("search")?.addEventListener("input", (e) => {
     }
 });
 
-// Speed buttons
 const speedBtns = [
     { id: "speed-1x",  mult: 60 },
     { id: "speed-5x",  mult: 300 },
@@ -445,7 +550,6 @@ for (const sb of speedBtns) {
     });
 }
 
-// Refresh
 document.getElementById("btn-refresh")?.addEventListener("click", () => location.reload());
 
 // ══════════════════════════════════════════════════════════════════
