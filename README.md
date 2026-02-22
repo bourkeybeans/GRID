@@ -1,4 +1,5 @@
-# Grid — East Midlands Grid Digital Twin
+# Grid - UK Intelligent Energy Infrastructure
+- For Better Management of Resources
 
 A 3D geospatial digital twin of the National Grid East Midlands electricity network, built on CesiumJS. It visualises live primary transformer usage as a heatmap and lets you simulate data centre placement to assess grid impact.
 
