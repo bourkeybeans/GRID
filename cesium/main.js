@@ -65,9 +65,7 @@ function usageToHex(pct) {
     return `#${r.toString(16).padStart(2, "0")}${g.toString(16).padStart(2, "0")}00`;
 }
 
-// ══════════════════════════════════════════════════════════════════
 //  GEO HELPERS
-// ══════════════════════════════════════════════════════════════════
 const DEG2RAD = Math.PI / 180;
 const EARTH_R = 6371;
 
@@ -79,9 +77,7 @@ function haversineKm(lat1, lng1, lat2, lng2) {
     return EARTH_R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  STATE
-// ══════════════════════════════════════════════════════════════════
+//  State
 let tsData   = null;
 let tsIndex  = 0;
 const heatEntities = [];
@@ -381,7 +377,7 @@ function getGroundPosition(sp) {
     return viewer.camera.pickEllipsoid(sp, viewer.scene.globe.ellipsoid);
 }
 
-// MAKR: Data Centre placement
+// MARK: Data Centre placement
 const DC_SIZES = {
     5:   { w: 150,  d: 100,  h: 80,   label: "Edge" },
     15:  { w: 250,  d: 180,  h: 120,  label: "Small" },
@@ -499,7 +495,7 @@ function updateDCFeed() {
     if (countEl) countEl.textContent = dataCentres.length;
     const avgPUE = dataCentres.reduce((s, d) => s + d.pue, 0) / dataCentres.length;
     if (summEl) summEl.textContent =
-        `Total: ${totalMW} MW · PUE-adj: ${(totalMW * avgPUE).toFixed(0)} MW · Headroom: ${getDCViability(dataCentres[0]).headroom.toFixed(0)} MVA`;
+        `Total: ${totalMW} MW · PUE-adj: ${(totalMW * avgPUE).toFixed(0)} MW · Headroom: ${totalHeadroom.toFixed(0)} MVA`;
 }
 
 // MARK: Placing a wind turbine

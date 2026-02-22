@@ -388,10 +388,7 @@ Total response MUST be under 900 words."""
         print(f"  All retries exhausted for {model_name}, trying next model …")
     raise last_exc
 
-
-# ═══════════════════════════════════════════════════════════════════════
-#  PDF GENERATION
-# ═══════════════════════════════════════════════════════════════════════
+# MARK: creating a PDF
 class ReportPDF(FPDF):
     def header(self):
         if self.page_no() == 1:

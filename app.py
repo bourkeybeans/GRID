@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Flask server for CityTwin.
+Flask server for Grid.
   - Serves the Cesium frontend from HackLDN/cesium/
   - POST /api/generate-report  → runs 7-day backtest scoring + Gemini analysis → PDF
 """
@@ -45,11 +45,11 @@ def api_generate_report():
         BytesIO(pdf_bytes),
         mimetype="application/pdf",
         as_attachment=True,
-        download_name=f"citytwin-report-{ts}.pdf",
+        download_name=f"grid-report-{ts}.pdf",
     )
 
 
 if __name__ == "__main__":
-    print(f"Serving CityTwin from {CESIUM_DIR}")
+    print(f"Serving Grid from {CESIUM_DIR}")
     print("Open http://localhost:8765")
     app.run(host="0.0.0.0", port=8765, debug=False)
