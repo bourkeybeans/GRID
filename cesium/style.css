@@ -442,10 +442,8 @@ html, body, #cesiumContainer {
 
 #cesiumContainer { position: absolute; top: 48px; bottom: 0; left: 0; right: 0; }
 
-.cesium-viewer-animationContainer { bottom: 6px !important; }
-.cesium-viewer-timelineContainer {
-    bottom: 0 !important; left: 180px !important; right: 0 !important;
-}
+.cesium-viewer-animationContainer,
+.cesium-viewer-timelineContainer { display: none !important; }
 .cesium-viewer-bottom { display: none; }
 
 .cesium-widget-credits { display: none !important; }
