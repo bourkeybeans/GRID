@@ -118,6 +118,7 @@ let cascadeSupportGiven    = [];  // MVA shed by each substation
 let cascadeSupportReceived = [];  // MVA absorbed by each substation
 
 const cascadeLinePool = [];
+const wtLinePool      = [];
 
 // ══════════════════════════════════════════════════════════════════
 //  RADIUS-BASED NEIGHBOUR GRAPH  (replaces k-NN)
@@ -271,6 +272,81 @@ function renderCascadeLines() {
   // Hide unused pool slots beyond the active edge count
   for (let i = cascadeEdges.length; i < cascadeLinePool.length; i++) {
     if (cascadeLinePool[i]) cascadeLinePool[i].polyline.show = false;
+  }
+}
+
+// ══════════════════════════════════════════════════════════════════
+//  WIND TURBINE SUPPORT LINES  (WT → benefited substations)
+// ══════════════════════════════════════════════════════════════════
+function renderWTLines() {
+  if (!tsData) return;
+
+  const edges = [];
+
+  for (const wt of windTurbines) {
+    const effectiveMVA = wt.capacityMW * wt.capacityFactor;
+    const hits = [];
+    let sumInvDist = 0;
+
+    for (let i = 0; i < tsData.substations.length; i++) {
+      const sub = tsData.substations[i];
+      const km  = haversineKm(wt.lat, wt.lon, sub.lat, sub.lng);
+      if (km <= WT_IMPACT_RADIUS_KM && km > 0.01) {
+        const invD = 1 / km;
+        hits.push({ idx: i, invD });
+        sumInvDist += invD;
+      }
+    }
+
+    if (sumInvDist === 0) continue;
+
+    for (const h of hits) {
+      const share = effectiveMVA * (h.invD / sumInvDist);
+      if (share < 0.05) continue;
+      edges.push({ wt, subIdx: h.idx, shareMVA: share });
+    }
+  }
+
+  edges.forEach((edge, i) => {
+    const sub      = tsData.substations[edge.subIdx];
+    const altitude = 300;
+    const width    = Math.max(1, Math.min(8, 1 + edge.shareMVA * 0.4));
+    const alpha    = Math.min(0.85, 0.3 + edge.shareMVA * 0.05);
+    const color    = Cesium.Color.fromCssColorString("#43ff8a").withAlpha(alpha);
+
+    if (!wtLinePool[i]) {
+      wtLinePool[i] = viewer.entities.add({
+        polyline: {
+          positions:     [],
+          width:         2,
+          material:      new Cesium.PolylineGlowMaterialProperty({
+            glowPower:  0.3,
+            taperPower: 0.5,
+            color:      Cesium.Color.fromCssColorString("#43ff8a"),
+          }),
+          clampToGround: false,
+          arcType:       Cesium.ArcType.NONE,
+          show:          false,
+        },
+      });
+    }
+
+    const polyline = wtLinePool[i].polyline;
+    polyline.positions = Cesium.Cartesian3.fromDegreesArrayHeights([
+      edge.wt.lon, edge.wt.lat, altitude,
+      sub.lng,     sub.lat,     altitude,
+    ]);
+    polyline.width    = width;
+    polyline.material = new Cesium.PolylineGlowMaterialProperty({
+      glowPower:  0.3,
+      taperPower: 0.5,
+      color,
+    });
+    polyline.show = true;
+  });
+
+  for (let i = edges.length; i < wtLinePool.length; i++) {
+    if (wtLinePool[i]) wtLinePool[i].polyline.show = false;
   }
 }
 
@@ -476,6 +552,8 @@ function updateTimeDisplay() {
   // 2. Redraw support lines (stable pool — no blink)
   renderCascadeLines();
 
+  renderWTLines(); 
+
   // 3. Update cascade metrics panel
   const m  = getCascadeMetrics();
   const el = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
@@ -626,6 +704,7 @@ function placeDataCentre(lon, lat, groundH) {
   recomputeDCImpact();
   computeCascadeSupport();
   renderCascadeLines();
+  
 
   const colour =
     capacity >= 250 ? Cesium.Color.fromCssColorString("#e53935").withAlpha(0.85) :
@@ -734,6 +813,7 @@ function placeWindTurbine(lon, lat, groundH) {
   recomputeDCImpact();
   computeCascadeSupport();
   renderCascadeLines();
+  renderWTLines();  
 
   const displayCount = Math.min(count, 5);
   const boxH  = 80 + perTurbine * 12;
@@ -861,14 +941,16 @@ document.getElementById("btn-clear-dc")?.addEventListener("click", () => {
   cascadeSupportReceived.fill(0);
   cascadeEdges.length = 0;
 
-  // Hide all pooled lines — never remove them
   cascadeLinePool.forEach(e => { if (e) e.polyline.show = false; });
+  wtLinePool.forEach(e => { if (e) e.polyline.show = false; });     // ← add
 
   // Remove DC/WT entities only — skip heatmap layer and pool lines
   const heatmapCount = (tsData?.substations.length ?? 0) * 3;
   const all = viewer.entities.values.slice();
   for (let i = heatmapCount; i < all.length; i++) {
-    if (!cascadeLinePool.includes(all[i])) viewer.entities.remove(all[i]);
+    if (!cascadeLinePool.includes(all[i]) && !wtLinePool.includes(all[i])) {  // ← add wtLinePool guard
+      viewer.entities.remove(all[i]);
+    }
   }
 
   updateDCFeed();
