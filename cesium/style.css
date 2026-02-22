@@ -30,9 +30,9 @@ html, body, #cesiumContainer {
     color: var(--text);
 }
 
-/* ══════════════════════════════════════════════════════════════════
-   TOP BAR
-   ══════════════════════════════════════════════════════════════════ */
+
+/* MARK: TOP BAR 
+*/
 
 .topbar {
     position: absolute; top: 0; left: 0; right: 0; z-index: 20;

@@ -7,9 +7,7 @@ const ionToken  = urlToken || storedToken || fileToken;
 if (urlToken) localStorage.setItem("cesiumIonToken", urlToken);
 if (ionToken)  Cesium.Ion.defaultAccessToken = ionToken;
 
-// ══════════════════════════════════════════════════════════════════
-//  VIEWER
-// ══════════════════════════════════════════════════════════════════
+// MARK: VIEWER
 const viewer = new Cesium.Viewer("cesiumContainer", {
     terrain: ionToken ? Cesium.Terrain.fromWorldTerrain() : undefined,
     timeline: true,
@@ -40,9 +38,8 @@ async function loadBuildings() {
     } catch (e) { console.warn("OSM buildings skipped:", e); }
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  COLOUR HELPERS
-// ══════════════════════════════════════════════════════════════════
+// MARK: COLOUR HELPERS
+
 function usageToCesiumColor(pct, alpha) {
     const t = Math.max(0, Math.min(1, pct));
     if (t < 0.25) {
@@ -100,15 +97,15 @@ const windTurbines = [];
 let   placingWT    = false;
 let   wtCounter    = 1;
 
-// Net impact per substation: DC load (positive) + WT offset (negative)
+// MARK: Net impact per substation: DC load (positive) + WT offset (negative)
 let dcImpactPerSub = [];
 
 const DC_IMPACT_RADIUS_KM = 25;
 const WT_IMPACT_RADIUS_KM = 20;
 
-// ══════════════════════════════════════════════════════════════════
-//  GRID IMPACT COMPUTATION (DCs add load, Wind Turbines subtract)
-// ══════════════════════════════════════════════════════════════════
+
+// MARK: GRID IMPACT COMPUTATION (DCs add load, Wind Turbines subtract)
+
 function recomputeDCImpact() {
     if (!tsData) return;
     dcImpactPerSub = new Array(tsData.substations.length).fill(0);
@@ -189,9 +186,7 @@ function getDCViability(dc) {
     };
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  LOAD TIME-SERIES
-// ══════════════════════════════════════════════════════════════════
+//  MARK: LOAD TIME-SERIES
 async function loadTimeseries() {
     const resp = await fetch("grid_timeseries.json");
     if (!resp.ok) throw new Error("grid_timeseries.json not found");
@@ -268,9 +263,7 @@ function getUsageColor(idx, alpha) {
     return usageToCesiumColor(totalMVA / sub.peak_mva, alpha);
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  CLOCK TICK
-// ══════════════════════════════════════════════════════════════════
+// MARK: CLOCK TICK
 function startClockTick() {
     viewer.clock.onTick.addEventListener(() => {
         if (!tsData) return;
@@ -314,9 +307,7 @@ function updateStatsPanel() {
     el("st-peak", maxMVA.toFixed(1));
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  CLICK: INFO PANEL OR DATA CENTRE PLACEMENT
-// ══════════════════════════════════════════════════════════════════
+// MARK: CLICK: INFO PANEL OR DATA CENTRE PLACEMENT
 const infoPanel = document.getElementById("info");
 const handler   = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
 
@@ -390,9 +381,7 @@ function getGroundPosition(sp) {
     return viewer.camera.pickEllipsoid(sp, viewer.scene.globe.ellipsoid);
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  DATA CENTRE PLACEMENT
-// ══════════════════════════════════════════════════════════════════
+// MAKR: Data Centre placement
 const DC_SIZES = {
     5:   { w: 150,  d: 100,  h: 80,   label: "Edge" },
     15:  { w: 250,  d: 180,  h: 120,  label: "Small" },
@@ -513,9 +502,8 @@ function updateDCFeed() {
         `Total: ${totalMW} MW · PUE-adj: ${(totalMW * avgPUE).toFixed(0)} MW · Headroom: ${getDCViability(dataCentres[0]).headroom.toFixed(0)} MVA`;
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  WIND TURBINE PLACEMENT
-// ══════════════════════════════════════════════════════════════════
+// MARK: Placing a wind turbine
+
 function placeWindTurbine(lon, lat, groundH) {
     const nameEl = document.getElementById("wt-name");
     const capEl  = document.getElementById("wt-capacity");
@@ -625,9 +613,7 @@ function updateWTFeed() {
         `Capacity: ${totalMW} MW · Effective: ${totalEffective.toFixed(1)} MW (avg CF ${(totalEffective / totalMW * 100).toFixed(0)}%)`;
 }
 
-// ══════════════════════════════════════════════════════════════════
-//  UI WIRING
-// ══════════════════════════════════════════════════════════════════
+// MARK: UI Wiring
 document.getElementById("btn-place")?.addEventListener("click", () => {
     placingDC = !placingDC;
     if (placingDC) placingWT = false;
@@ -696,7 +682,7 @@ for (const sb of speedBtns) {
 
 document.getElementById("btn-refresh")?.addEventListener("click", () => location.reload());
 
-// ── Generate Report ──────────────────────────────────────────────────
+// MARK: Generate Report
 document.getElementById("btn-report")?.addEventListener("click", async () => {
     const btn = document.getElementById("btn-report");
     const hint = document.getElementById("report-hint");
@@ -760,9 +746,8 @@ document.getElementById("btn-report")?.addEventListener("click", async () => {
     }
 });
 
-// ══════════════════════════════════════════════════════════════════
-//  BOOT
-// ══════════════════════════════════════════════════════════════════
+// MARK: Boot
+
 async function boot() {
     loadBuildings().catch((e) => console.warn("Buildings:", e));
     try {
