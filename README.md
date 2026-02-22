@@ -1,4 +1,4 @@
-# CityTwin — East Midlands Grid Digital Twin
+# Grid — East Midlands Grid Digital Twin
 
 A 3D geospatial digital twin of the National Grid East Midlands electricity network, built on CesiumJS. It visualises live primary transformer usage as a heatmap and lets you simulate data centre placement to assess grid impact.
 
