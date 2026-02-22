@@ -162,6 +162,15 @@ Open [http://localhost:8765](http://localhost:8765). The Flask server serves the
 - **Vanilla JS** — no framework, ES modules
 - **CSS custom properties** — theming
 
+### Team
+
+| Members | Key Areas |
+|---------|-----------|
+| James Espinosa |  |
+| Farhan Shaikh | |
+| Finley Bourke | |
+| Ash Rana | |
+<!-- Cesium frontend — UI, heatmap visualization, Data pipeline — time-series ingestion & cleaning, Report engine — analysis, PDF generation, IEA metrics, Backend & DevOps — Flask API, deployment, environment -->
 ## Licence
 
 Data sourced under the WPD Open Data Licence from National Grid Electricity Distribution.
