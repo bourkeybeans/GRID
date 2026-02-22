@@ -87,10 +87,7 @@ def _net_impact(substations, dcs, wts):
     wt_impact = _distribute_impact(substations, wt_sources, WT_IMPACT_RADIUS_KM)
     return [dc + wt for dc, wt in zip(impact, wt_impact)]
 
-
-# ═══════════════════════════════════════════════════════════════════════
 #  METRICS COMPUTATION
-# ═══════════════════════════════════════════════════════════════════════
 def compute_metrics(seven_day, dcs, wts=None):
     """
     Compute 5 IEA-derived metrics across all available days.
@@ -218,10 +215,7 @@ def compute_metrics(seven_day, dcs, wts=None):
         "headroom_improvement": round(agg_headroom - baseline_headroom, 2) if total_wt_mva > 0 else 0,
     }
 
-
-# ═══════════════════════════════════════════════════════════════════════
-#  GEMINI ANALYSIS
-# ═══════════════════════════════════════════════════════════════════════
+# MARK: Gemini Models
 GEMINI_MODELS = ["gemini-2.5-flash", "gemini-2.0-flash-lite", "gemini-2.0-flash"]
 
 
@@ -473,7 +467,7 @@ def generate_pdf(metrics, dcs, wts, gemini_text):
     pdf.ln(40)
     pdf.set_font("Helvetica", "B", 36)
     pdf.set_text_color(56, 189, 186)
-    pdf.cell(0, 16, "CityTwin", new_x="LMARGIN", new_y="NEXT", align="C")
+    pdf.cell(0, 16, "Grid", new_x="LMARGIN", new_y="NEXT", align="C")
     pdf.set_font("Helvetica", "", 16)
     pdf.set_text_color(80, 80, 80)
     pdf.cell(0, 10, subtitle, new_x="LMARGIN", new_y="NEXT", align="C")
@@ -596,7 +590,7 @@ def generate_pdf(metrics, dcs, wts, gemini_text):
 
         pdf.ln(4)
 
-    # ── 7-Day Trend Table ───────────────────────────────────────────
+    # MARK: 7 Day trend
     pdf.ln(6)
     pdf.set_font("Helvetica", "B", 14)
     pdf.set_text_color(30, 30, 30)
@@ -623,7 +617,7 @@ def generate_pdf(metrics, dcs, wts, gemini_text):
         pdf.cell(36, 7, f"{d['capacity_headroom']:.1f}", border=1, align="C", fill=True)
         pdf.ln()
 
-    # ── Gemini AI Analysis ──────────────────────────────────────────
+    # MARK: Gemini Analysis
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 18)
     pdf.set_text_color(30, 30, 30)
@@ -698,10 +692,7 @@ def generate_pdf(metrics, dcs, wts, gemini_text):
 
     return pdf.output()
 
-
-# ═══════════════════════════════════════════════════════════════════════
-#  PUBLIC API
-# ═══════════════════════════════════════════════════════════════════════
+# MARK: Generate Report
 def generate_report(seven_day_path, dcs, wts=None):
     """
     Main entry point.  Returns (pdf_bytes, metrics_dict, gemini_text).
