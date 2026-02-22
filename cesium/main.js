@@ -516,14 +516,6 @@ function updateDCFeed() {
 // ══════════════════════════════════════════════════════════════════
 //  WIND TURBINE PLACEMENT
 // ══════════════════════════════════════════════════════════════════
-const WT_SIZES = {
-    2:  { scale: 60,  label: "Small Onshore" },
-    5:  { scale: 80,  label: "Large Onshore" },
-    8:  { scale: 100, label: "Offshore" },
-    12: { scale: 120, label: "Large Offshore" },
-    15: { scale: 140, label: "Next-Gen Offshore" },
-};
-
 function placeWindTurbine(lon, lat, groundH) {
     const nameEl = document.getElementById("wt-name");
     const capEl  = document.getElementById("wt-capacity");
@@ -535,7 +527,6 @@ function placeWindTurbine(lon, lat, groundH) {
     const count      = parseInt(numEl.value) || 1;
     const cf         = parseFloat(cfEl.value) || 0.35;
     const capacityMW = perTurbine * count;
-    const sz         = WT_SIZES[perTurbine] || WT_SIZES[5];
 
     const wt = { name, perTurbine, count, capacityMW, capacityFactor: cf, lon, lat, id: wtCounter };
     windTurbines.push(wt);
@@ -545,28 +536,26 @@ function placeWindTurbine(lon, lat, groundH) {
 
     recomputeDCImpact();
 
-    const modelScale = sz.scale;
-    for (let t = 0; t < Math.min(count, 5); t++) {
-        const offsetLon = lon + (t - Math.floor(Math.min(count, 5) / 2)) * 0.003;
-        const position = Cesium.Cartesian3.fromDegrees(offsetLon, lat, groundH);
-        const hpr = new Cesium.HeadingPitchRoll(0, 0, 0);
-        const orientation = Cesium.Transforms.headingPitchRollQuaternion(position, hpr);
+    const displayCount = Math.min(count, 5);
+    const boxH = 80 + perTurbine * 12;
+    const green = Cesium.Color.fromCssColorString("#43a047");
 
+    for (let t = 0; t < displayCount; t++) {
+        const offsetLon = lon + (t - Math.floor(displayCount / 2)) * 0.003;
         viewer.entities.add({
             name: `${name}-T${t + 1}`,
-            position,
-            orientation,
-            model: {
-                uri: "wind-turbine.glb",
-                scale: modelScale,
-                minimumPixelSize: 48,
-                maximumScale: modelScale * 2,
+            position: Cesium.Cartesian3.fromDegrees(offsetLon, lat, groundH + boxH / 2),
+            box: {
+                dimensions: new Cesium.Cartesian3(40, 40, boxH),
+                material: green.withAlpha(0.85),
+                outline: true,
+                outlineColor: Cesium.Color.fromCssColorString("#81c784").withAlpha(0.6),
             },
         });
     }
 
     viewer.entities.add({
-        position: Cesium.Cartesian3.fromDegrees(lon, lat, groundH + 150),
+        position: Cesium.Cartesian3.fromDegrees(lon, lat, groundH + boxH + 20),
         label: {
             text: `${name}\n${capacityMW} MW · CF ${Math.round(cf * 100)}%`,
             font: "12px JetBrains Mono",
@@ -585,9 +574,9 @@ function placeWindTurbine(lon, lat, groundH) {
         ellipse: {
             semiMajorAxis: 2000,
             semiMinorAxis: 2000,
-            material: Cesium.Color.fromCssColorString("#43a047").withAlpha(0.08),
+            material: green.withAlpha(0.08),
             outline: true,
-            outlineColor: Cesium.Color.fromCssColorString("#43a047").withAlpha(0.3),
+            outlineColor: green.withAlpha(0.3),
             height: 1,
         },
     });
@@ -712,8 +701,8 @@ document.getElementById("btn-report")?.addEventListener("click", async () => {
     const btn = document.getElementById("btn-report");
     const hint = document.getElementById("report-hint");
 
-    if (dataCentres.length === 0) {
-        hint.textContent = "Place at least one data centre before generating.";
+    if (dataCentres.length === 0 && windTurbines.length === 0) {
+        hint.textContent = "Place at least one data centre or wind farm before generating.";
         return;
     }
 
@@ -729,6 +718,15 @@ document.getElementById("btn-report")?.addEventListener("click", async () => {
             cooling: dc.cooling,
             lat: dc.lat,
             lon: dc.lon,
+        })),
+        windTurbines: windTurbines.map(wt => ({
+            name: wt.name,
+            perTurbine: wt.perTurbine,
+            count: wt.count,
+            capacityMW: wt.capacityMW,
+            capacityFactor: wt.capacityFactor,
+            lat: wt.lat,
+            lon: wt.lon,
         })),
     };
 

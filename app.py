@@ -32,12 +32,13 @@ def static_files(path):
 def api_generate_report():
     data = request.get_json(force=True)
     dcs = data.get("dataCentres", [])
+    wts = data.get("windTurbines", [])
 
     seven_day_path = Path(CESIUM_DIR) / "grid_7day.json"
     if not seven_day_path.exists():
         return {"error": "grid_7day.json not found – run fetch_grid_data.py first"}, 404
 
-    pdf_bytes, metrics, _ = generate_report(str(seven_day_path), dcs)
+    pdf_bytes, metrics, _ = generate_report(str(seven_day_path), dcs, wts)
 
     ts = _time.strftime("%Y%m%d-%H%M")
     return send_file(
