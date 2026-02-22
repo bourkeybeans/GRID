@@ -91,11 +91,15 @@ html, body, #cesiumContainer {
 .side-panel {
     position: absolute; top: 56px; z-index: 15;
     width: 300px;
+    max-height: calc(100vh - 70px);
     background: var(--panel);
     border: 1px solid var(--border);
     border-radius: 10px;
-    overflow: hidden;
+    overflow-y: auto;
+    overflow-x: hidden;
 }
+.side-panel::-webkit-scrollbar { width: 4px; }
+.side-panel::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 
 .side-panel.left  { left: 12px; }
 .side-panel.right { right: 12px; }
@@ -272,6 +276,27 @@ html, body, #cesiumContainer {
     margin-top: 8px;
 }
 .btn-danger:hover { background: rgba(229,57,53,0.25); }
+
+.btn-wind {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--green);
+    background: linear-gradient(180deg, rgba(67,160,71,0.25), rgba(67,160,71,0.10));
+    color: #81c784;
+    font-family: var(--mono);
+    font-size: 13px; font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+    margin-top: 6px;
+}
+.btn-wind:hover { background: rgba(67,160,71,0.30); }
+.btn-wind.active {
+    background: rgba(67,160,71,0.40);
+    box-shadow: 0 0 12px rgba(67,160,71,0.25);
+}
+
+.wt-table td { color: #81c784 !important; }
 
 .btn-report {
     width: 100%;

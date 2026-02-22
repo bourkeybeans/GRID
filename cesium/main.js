@@ -96,14 +96,18 @@ const dataCentres = [];
 let   placingDC   = false;
 let   dcCounter   = 1;
 
-// DC impact: extra MVA added to each substation index, summed across all DCs
-// dcImpactPerSub[substationIdx] = additional MVA from all placed DCs
+const windTurbines = [];
+let   placingWT    = false;
+let   wtCounter    = 1;
+
+// Net impact per substation: DC load (positive) + WT offset (negative)
 let dcImpactPerSub = [];
 
 const DC_IMPACT_RADIUS_KM = 25;
+const WT_IMPACT_RADIUS_KM = 20;
 
 // ══════════════════════════════════════════════════════════════════
-//  DC IMPACT COMPUTATION
+//  GRID IMPACT COMPUTATION (DCs add load, Wind Turbines subtract)
 // ══════════════════════════════════════════════════════════════════
 function recomputeDCImpact() {
     if (!tsData) return;
@@ -111,25 +115,30 @@ function recomputeDCImpact() {
 
     for (const dc of dataCentres) {
         const totalMVA = dc.capacity * dc.pue;
-        const distances = [];
-        let sumInvDist = 0;
+        _distributeImpact(totalMVA, dc.lat, dc.lon, DC_IMPACT_RADIUS_KM);
+    }
 
-        for (let i = 0; i < tsData.substations.length; i++) {
-            const sub = tsData.substations[i];
-            const km = haversineKm(dc.lat, dc.lon, sub.lat, sub.lng);
-            if (km <= DC_IMPACT_RADIUS_KM && km > 0.01) {
-                const invD = 1 / km;
-                distances.push({ idx: i, invD });
-                sumInvDist += invD;
-            }
+    for (const wt of windTurbines) {
+        const outputMVA = -(wt.capacityMW * wt.capacityFactor);
+        _distributeImpact(outputMVA, wt.lat, wt.lon, WT_IMPACT_RADIUS_KM);
+    }
+}
+
+function _distributeImpact(mva, lat, lon, radiusKm) {
+    const distances = [];
+    let sumInvDist = 0;
+    for (let i = 0; i < tsData.substations.length; i++) {
+        const sub = tsData.substations[i];
+        const km = haversineKm(lat, lon, sub.lat, sub.lng);
+        if (km <= radiusKm && km > 0.01) {
+            const invD = 1 / km;
+            distances.push({ idx: i, invD });
+            sumInvDist += invD;
         }
-
-        if (sumInvDist === 0) continue;
-
-        for (const { idx, invD } of distances) {
-            const share = invD / sumInvDist;
-            dcImpactPerSub[idx] += totalMVA * share;
-        }
+    }
+    if (sumInvDist === 0) return;
+    for (const { idx, invD } of distances) {
+        dcImpactPerSub[idx] += mva * (invD / sumInvDist);
     }
 }
 
@@ -285,6 +294,7 @@ function updateTimeDisplay() {
     if (el) el.textContent = ts ? ts.slice(11, 16) : "--:--";
     updateStatsPanel();
     if (dataCentres.length > 0) updateDCFeed();
+    if (windTurbines.length > 0) updateWTFeed();
 }
 
 function updateStatsPanel() {
@@ -311,14 +321,15 @@ const infoPanel = document.getElementById("info");
 const handler   = new Cesium.ScreenSpaceEventHandler(viewer.scene.canvas);
 
 handler.setInputAction((click) => {
-    if (placingDC) {
+    if (placingDC || placingWT) {
         const pos = getGroundPosition(click.position);
         if (!Cesium.defined(pos)) return;
         const carto = Cesium.Cartographic.fromCartesian(pos);
         const lon = Cesium.Math.toDegrees(carto.longitude);
         const lat = Cesium.Math.toDegrees(carto.latitude);
         const h   = Math.max(0, carto.height);
-        placeDataCentre(lon, lat, h);
+        if (placingDC) placeDataCentre(lon, lat, h);
+        else placeWindTurbine(lon, lat, h);
         return;
     }
 
@@ -350,9 +361,11 @@ function showSubstationInfo(idx) {
 
     const dcEl = document.getElementById("info-dc-impact");
     if (dcEl) {
-        if (dcExtra > 0.01) {
-            dcEl.textContent = `+${dcExtra.toFixed(2)} MVA from data centres`;
+        if (Math.abs(dcExtra) > 0.01) {
+            const sign = dcExtra > 0 ? "+" : "";
+            dcEl.textContent = `${sign}${dcExtra.toFixed(2)} MVA net impact (DCs + wind)`;
             dcEl.style.display = "block";
+            dcEl.style.color = dcExtra > 0 ? "var(--red)" : "var(--green)";
         } else {
             dcEl.style.display = "none";
         }
@@ -501,10 +514,135 @@ function updateDCFeed() {
 }
 
 // ══════════════════════════════════════════════════════════════════
+//  WIND TURBINE PLACEMENT
+// ══════════════════════════════════════════════════════════════════
+const WT_SIZES = {
+    2:  { scale: 60,  label: "Small Onshore" },
+    5:  { scale: 80,  label: "Large Onshore" },
+    8:  { scale: 100, label: "Offshore" },
+    12: { scale: 120, label: "Large Offshore" },
+    15: { scale: 140, label: "Next-Gen Offshore" },
+};
+
+function placeWindTurbine(lon, lat, groundH) {
+    const nameEl = document.getElementById("wt-name");
+    const capEl  = document.getElementById("wt-capacity");
+    const numEl  = document.getElementById("wt-count");
+    const cfEl   = document.getElementById("wt-cf");
+
+    const name      = nameEl.value || `WF-${wtCounter}`;
+    const perTurbine = parseInt(capEl.value);
+    const count      = parseInt(numEl.value) || 1;
+    const cf         = parseFloat(cfEl.value) || 0.35;
+    const capacityMW = perTurbine * count;
+    const sz         = WT_SIZES[perTurbine] || WT_SIZES[5];
+
+    const wt = { name, perTurbine, count, capacityMW, capacityFactor: cf, lon, lat, id: wtCounter };
+    windTurbines.push(wt);
+    wtCounter++;
+
+    nameEl.value = `WF-${String(wtCounter).padStart(3, "0")}`;
+
+    recomputeDCImpact();
+
+    const modelScale = sz.scale;
+    for (let t = 0; t < Math.min(count, 5); t++) {
+        const offsetLon = lon + (t - Math.floor(Math.min(count, 5) / 2)) * 0.003;
+        const position = Cesium.Cartesian3.fromDegrees(offsetLon, lat, groundH);
+        const hpr = new Cesium.HeadingPitchRoll(0, 0, 0);
+        const orientation = Cesium.Transforms.headingPitchRollQuaternion(position, hpr);
+
+        viewer.entities.add({
+            name: `${name}-T${t + 1}`,
+            position,
+            orientation,
+            model: {
+                uri: "wind-turbine.glb",
+                scale: modelScale,
+                minimumPixelSize: 48,
+                maximumScale: modelScale * 2,
+            },
+        });
+    }
+
+    viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(lon, lat, groundH + 150),
+        label: {
+            text: `${name}\n${capacityMW} MW · CF ${Math.round(cf * 100)}%`,
+            font: "12px JetBrains Mono",
+            fillColor: Cesium.Color.fromCssColorString("#81c784"),
+            outlineColor: Cesium.Color.BLACK,
+            outlineWidth: 2,
+            style: Cesium.LabelStyle.FILL_AND_OUTLINE,
+            verticalOrigin: Cesium.VerticalOrigin.BOTTOM,
+            pixelOffset: new Cesium.Cartesian2(0, -20),
+            disableDepthTestDistance: Number.POSITIVE_INFINITY,
+        },
+    });
+
+    viewer.entities.add({
+        position: Cesium.Cartesian3.fromDegrees(lon, lat),
+        ellipse: {
+            semiMajorAxis: 2000,
+            semiMinorAxis: 2000,
+            material: Cesium.Color.fromCssColorString("#43a047").withAlpha(0.08),
+            outline: true,
+            outlineColor: Cesium.Color.fromCssColorString("#43a047").withAlpha(0.3),
+            height: 1,
+        },
+    });
+
+    placingWT = false;
+    document.getElementById("btn-place-wt")?.classList.remove("active");
+    document.body.style.cursor = "default";
+
+    updateWTFeed();
+    updateStatsPanel();
+
+    const effectiveMW = (capacityMW * cf).toFixed(1);
+    document.getElementById("wt-hint").textContent =
+        `${name} placed — ${count} turbine${count > 1 ? "s" : ""}, ${effectiveMW} MW effective output`;
+}
+
+function updateWTFeed() {
+    const tbody = document.getElementById("wt-feed");
+    const countEl = document.getElementById("wt-total-count");
+    const summEl  = document.getElementById("wt-summary");
+    if (!tbody) return;
+
+    if (windTurbines.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="color:var(--text-dim)">No wind farms placed</td></tr>';
+        if (countEl) countEl.textContent = "0";
+        if (summEl) summEl.textContent = "Total output: 0 MW";
+        return;
+    }
+
+    let totalMW = 0, totalEffective = 0;
+    let rows = "";
+    for (const wt of windTurbines) {
+        totalMW += wt.capacityMW;
+        const effective = wt.capacityMW * wt.capacityFactor;
+        totalEffective += effective;
+        rows += `<tr>
+            <td>${wt.name}</td>
+            <td>${wt.count}</td>
+            <td>${wt.capacityMW}</td>
+            <td>${effective.toFixed(1)}</td>
+        </tr>`;
+    }
+    tbody.innerHTML = rows;
+    if (countEl) countEl.textContent = windTurbines.length;
+    if (summEl) summEl.textContent =
+        `Capacity: ${totalMW} MW · Effective: ${totalEffective.toFixed(1)} MW (avg CF ${(totalEffective / totalMW * 100).toFixed(0)}%)`;
+}
+
+// ══════════════════════════════════════════════════════════════════
 //  UI WIRING
 // ══════════════════════════════════════════════════════════════════
 document.getElementById("btn-place")?.addEventListener("click", () => {
     placingDC = !placingDC;
+    if (placingDC) placingWT = false;
+    document.getElementById("btn-place-wt")?.classList.remove("active");
     const btn = document.getElementById("btn-place");
     btn.classList.toggle("active", placingDC);
     document.getElementById("place-hint").textContent = placingDC
@@ -513,10 +651,25 @@ document.getElementById("btn-place")?.addEventListener("click", () => {
     document.body.style.cursor = placingDC ? "crosshair" : "default";
 });
 
+document.getElementById("btn-place-wt")?.addEventListener("click", () => {
+    placingWT = !placingWT;
+    if (placingWT) placingDC = false;
+    document.getElementById("btn-place")?.classList.remove("active");
+    const btn = document.getElementById("btn-place-wt");
+    btn.classList.toggle("active", placingWT);
+    document.getElementById("wt-hint").textContent = placingWT
+        ? "Click the map to place the wind farm."
+        : "Click 'Place Wind Farm' to begin.";
+    document.body.style.cursor = placingWT ? "crosshair" : "default";
+});
+
 document.getElementById("btn-clear-dc")?.addEventListener("click", () => {
     dataCentres.length = 0;
+    windTurbines.length = 0;
     dcCounter = 1;
+    wtCounter = 1;
     document.getElementById("dc-name").value = "DC-001";
+    document.getElementById("wt-name").value = "WF-001";
     dcImpactPerSub = new Array(tsData?.substations.length ?? 0).fill(0);
     const keepCount = (tsData?.substations.length ?? 0) * 3;
     const all = viewer.entities.values.slice();
@@ -524,8 +677,10 @@ document.getElementById("btn-clear-dc")?.addEventListener("click", () => {
         viewer.entities.remove(all[i]);
     }
     updateDCFeed();
+    updateWTFeed();
     updateStatsPanel();
-    document.getElementById("place-hint").textContent = "All data centres cleared. Grid impact reset.";
+    document.getElementById("place-hint").textContent = "All placements cleared. Grid impact reset.";
+    document.getElementById("wt-hint").textContent = "All wind farms cleared.";
 });
 
 document.getElementById("search")?.addEventListener("input", (e) => {

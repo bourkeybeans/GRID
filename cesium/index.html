@@ -59,18 +59,26 @@
                 <tbody id="dc-feed"><tr><td colspan="4" style="color:var(--text-dim)">No data centres placed</td></tr></tbody>
             </table>
         </div>
+
+        <div class="section">
+            <div class="section-title">Wind Farm Feed</div>
+            <table class="feed-table wt-table">
+                <thead><tr><th>Name</th><th>#</th><th>Cap MW</th><th>Eff MW</th></tr></thead>
+                <tbody id="wt-feed"><tr><td colspan="4" style="color:var(--text-dim)">No wind farms placed</td></tr></tbody>
+            </table>
+        </div>
     </div>
 </div>
 
 <!-- ═══ RIGHT PANEL ═══════════════════════════════════════════════ -->
 <div class="side-panel right">
     <div class="panel-header">
-        <span>Data Centre Config</span>
+        <span>Infrastructure Config</span>
         <span style="color:var(--text-dim);font-size:11px">&#x2699;</span>
     </div>
     <div class="panel-body">
         <div class="section">
-            <div class="section-title">Placement Settings</div>
+            <div class="section-title">Data Centre</div>
 
             <div class="field-group">
                 <label class="field-label">Facility Name</label>
@@ -105,13 +113,48 @@
             </div>
 
             <button class="btn-primary" id="btn-place">&#x2316; Place Data Centre</button>
-            <div class="hint-text" id="place-hint">Click the map to place a data centre at that location.</div>
+            <div class="hint-text" id="place-hint">Click the map to place a data centre.</div>
         </div>
 
         <div class="section">
-            <div class="section-title">Placed Data Centres (<span id="dc-count">0</span>)</div>
+            <div class="section-title">Wind Farm</div>
+
+            <div class="field-group">
+                <label class="field-label">Farm Name</label>
+                <input type="text" class="field-input" id="wt-name" value="WF-001" />
+            </div>
+
+            <div class="field-row">
+                <div class="field-group">
+                    <label class="field-label">Turbine (MW)</label>
+                    <select class="field-select" id="wt-capacity">
+                        <option value="2">2 MW – Small</option>
+                        <option value="5" selected>5 MW – Onshore</option>
+                        <option value="8">8 MW – Offshore</option>
+                        <option value="12">12 MW – Large</option>
+                        <option value="15">15 MW – Next-Gen</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label class="field-label">Turbines</label>
+                    <input type="number" class="field-input" id="wt-count" value="5" min="1" max="50" />
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label">Capacity Factor</label>
+                <input type="text" class="field-input" id="wt-cf" value="0.35" />
+            </div>
+
+            <button class="btn-wind" id="btn-place-wt">&#x1F32C; Place Wind Farm</button>
+            <div class="hint-text" id="wt-hint">Click the map to place a wind farm.</div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Placed (<span id="dc-count">0</span> DC · <span id="wt-total-count">0</span> Wind)</div>
             <div id="dc-summary" style="font-size:11px;color:var(--text-dim);">Total demand: 0 MW</div>
-            <button class="btn-danger" id="btn-clear-dc">Clear All Data Centres</button>
+            <div id="wt-summary" style="font-size:11px;color:var(--text-dim);margin-top:2px;">Total output: 0 MW</div>
+            <button class="btn-danger" id="btn-clear-dc">Clear All</button>
         </div>
 
         <div class="section">
@@ -120,7 +163,7 @@
                 7-day backtest · 5 IEA metrics · AI analysis
             </div>
             <button class="btn-report" id="btn-report">&#x1F4CA; Generate Viability Report</button>
-            <div class="hint-text" id="report-hint">Place data centres, then generate a PDF report.</div>
+            <div class="hint-text" id="report-hint">Place infrastructure, then generate a PDF report.</div>
         </div>
     </div>
 </div>
