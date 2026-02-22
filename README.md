@@ -15,6 +15,12 @@ A 3D geospatial digital twin of the National Grid East Midlands electricity netw
 
 **Viability report generation** — After placing data centres, generate a PDF report that runs a 7-day backtest against real grid data, computes 5 IEA energy-efficiency metrics, sends results to Google Gemini for AI analysis, and produces a professional PDF with metrics dashboard, trend tables, and actionable recommendations.
 
+## Video
+
+<a href="https://www.youtube.com/watch?v=P7K5_x-Nv_Q" target="_blank">
+  Watch the video
+</a>
+
 ## Architecture
 
 ```
